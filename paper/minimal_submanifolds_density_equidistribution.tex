@@ -1,0 +1,629 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,enumitem}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+
+\hypersetup{
+  pdftitle={Density and equidistribution of minimal submanifolds in every codimension for almost every metric},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\spt}{spt}
+\DeclareMathOperator{\Sym}{Sym}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\M}{\mathbf M}
+\newcommand{\F}{\mathcal F}
+\newcommand{\Met}{\mathrm{Met}(M)}
+\newcommand{\IV}{\mathcal{IV}}
+\newcommand{\Sc}{\mathcal S}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cconv}{\overline{\conv}}
+\newcommand{\Cyc}{\mathcal Z_m(M;\Z_2)}
+
+\title[Density and equidistribution of minimal submanifolds]{Density and equidistribution of minimal submanifolds\\ in every codimension for almost every metric}
+\author{Dave Goel}
+\subjclass[2020]{Primary 53A10; Secondary 49Q05, 49Q20, 58E12}
+\keywords{minimal submanifolds, stationary integral varifolds, min-max theory, volume spectrum, Weyl law, equidistribution, prevalence}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25530726}{December 22, 2026, 14:35 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/TKFXK.JZDLQ}{mathpreprints.org/TKFXK.JZDLQ}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+Almgren proved in 1965 that every closed Riemannian $n$-manifold contains a minimal submanifold of each dimension $1\le m\le n-1$, possibly with singularities.
+We prove that for almost every metric on a closed connected manifold, in the sense of prevalence, there are infinitely many in every dimension $m$, that they are dense, and that a sequence of them, counted with multiplicity, becomes equidistributed on average. Here a minimal submanifold is the support of a stationary integral varifold.
+For hypersurfaces and generic metrics this was known for $3\le n\le7$ by work of Irie, Marques and Neves and of Marques, Neves and Song, and density for $n=8$ by work of Li and Wang. Our theorem covers hypersurfaces in all dimensions $n\ge3$, with singular sets of dimension at most $n-8$, and all higher codimensions.
+The equidistributed varifolds realize the min-max widths. The theorem also has a local form: if a path of metrics changes only inside an open set $U$, then for almost every parameter at which the total volume has nonzero derivative there are minimal submanifolds of every dimension that meet $U$.
+Earlier proofs use that minimal hypersurfaces are nondegenerate for generic metrics, and nothing of this kind is known for singular minimal submanifolds in general. We use instead an envelope theorem, which expresses the derivative of a width along a smooth path of metrics as an average over varifolds that realize it, and
+the Weyl law for the volume spectrum in every codimension, recently proved by Wu.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{Public chronology (UTC; \href{https://mathpreprints.org/TKFXK.JZDLQ}{mathpreprints.org/TKFXK.JZDLQ} and \href{https://github.com/david44hello/paper_minimal-submanifolds-density-equidistribution/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]
+\item \textbf{2026-12-22, 14:35 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25530726}{doi:10.5281/zenodo.25530726} (latest \href{https://doi.org/10.5281/zenodo.25530725}{25530725}) \textperiodcentered{} \href{https://github.com/david44hello/paper_minimal-submanifolds-density-equidistribution/tree/v1}{GitHub v1} \textperiodcentered{} \href{https://mathpreprints.org/TKFXK.JZDLQ/mv1/}{mv1}
+\end{itemize}}
+\footnotetext[2]{Lean formalization forthcoming.}
+
+\section{Introduction}
+Let $M$ be a closed connected smooth manifold of dimension $n\ge2$ and let $1\le m\le n-1$. Almgren \cite{Almgren} proved that every
+Riemannian metric on $M$ carries a nonzero stationary integral $m$-varifold, a weak form of an $m$-dimensional minimal submanifold.
+How many are there, and how are they distributed in $M$?
+
+For hypersurfaces a great deal is known. Yau \cite{Yau} conjectured that every closed $3$-manifold contains infinitely many
+minimal surfaces, and Song \cite{Song} proved this for hypersurfaces and every metric in dimensions $3\le n\le7$, after Marques and Neves
+\cite{MN}. For generic metrics in these dimensions Irie, Marques and Neves \cite{IMN} showed that the union of all minimal hypersurfaces is
+dense, and Marques, Neves and Song \cite{MNS} found an equidistributed sequence. In higher dimensions minimal hypersurfaces can be singular. For generic metrics Li \cite{Li} proved that there are infinitely many
+in every dimension $n\ge8$, and Li and Wang \cite{LW} proved density for $n=8$. For $n\ge8$ Li also obtained density under an assumption that is open for $n\ge9$ \cite[Conjecture 4.1, Corollary 4.2]{Li}.
+
+In higher codimension much less is known. Generic density of stationary geodesic nets, the case $m=1$, is due to Liokumovich and Staffa \cite{LiSt}, and equidistribution of the weights to Li and Staffa \cite{LS}, with the Weyl law of
+Guth and Liokumovich \cite{GL} and Staffa \cite{Staffa}. Surfaces in any codimension have been constructed by parametric methods, see \cite{SU,Riviere,PR}. For $2\le m\le n-2$ and a general closed manifold we know of no earlier result that gives infinitely many minimal submanifolds, for every metric or for typical
+metrics. We treat all dimensions and codimensions at once.
+
+Let $E$ be the Fr\'echet space of smooth symmetric $2$-tensors on $M$ and $\Met\subset E$ the open cone of Riemannian metrics.
+A Borel set $S\subset E$ is \emph{shy} if there is a compactly supported Borel probability measure $\mu$ on $E$ with
+$\mu(S-g)=0$ for every $g\in E$ \cite{Chr,HSY}. In finite dimensions these are the Borel null sets. Countable unions of shy sets are shy,
+and shy sets have empty interior. A property holds for \emph{almost every metric} if the metrics where it fails are contained in a shy
+Borel set. We use the same words for functions $u\in C^\infty(M)$.
+
+We regard $m$-varifolds as Radon measures on the bundle $G$ of unoriented $m$-planes $S\subset T_xM$, a compact space that does not depend on the
+metric. For a varifold $V$ let $\|V\|$ be its weight, a measure on $M$, and $\|V\|(M)$ its mass. Let $\IV_m(g)$ be the set of nonzero
+stationary integral $m$-varifolds of $(M,g)$. For $V\in\IV_m(g)$ the support $\spt\|V\|$ is a smooth embedded minimal submanifold near
+each point of a relatively open dense subset \cite[Section 8.1]{Allard}. Let $\omega_p(g)=\omega^m_p(g)$, $p\ge1$, be the $p$-widths of mod $2$ $m$-cycles in
+$(M,g)$ (Section~\ref{inputs}). We say that $V\in\IV_m(g)$ \emph{realizes} $\omega_p(g)$ if $\|V\|(M)=\omega_p(g)$. This notion only
+involves the mass. For a symmetric $2$-tensor $k$ let $\tr_Sk$ be the trace of $k|_S$ with respect to $g$.
+
+\begin{theorem}\label{main}
+For almost every metric $g$ on $M$ and every $1\le m\le n-1$ there are integers $p_i\to\infty$ and $V_i\in\IV_m(g)$ realizing $\omega_{p_i}(g)$
+such that, for every continuous symmetric $2$-tensor $k$,
+\begin{equation}\label{equi}
+ \lim_{q\to\infty}\frac{\sum_{i=1}^q\int_G \tr_S k\,dV_i(x,S)}{\sum_{i=1}^q\|V_i\|(M)}
+ =\frac mn\,\frac1{\vol_g(M)}\int_M \tr_g k\,d\vol_g .
+\end{equation}
+In particular $\sum_{i\le q}\|V_i\|\big/\sum_{i\le q}\|V_i\|(M)$ converges weakly to $\vol_g/\vol_g(M)$ as $q\to\infty$.
+\end{theorem}
+
+\begin{theorem}\label{hyper}
+Let $m=n-1\ge2$. In Theorem~\ref{main}, and in Theorems~\ref{local}, \ref{conf} and \ref{envelope} below, all varifolds can be chosen with optimal regularity: their supports are smooth embedded minimal hypersurfaces outside closed sets of Hausdorff dimension at most $n-8$, and without
+singularities if $n\le7$. In particular, for almost every metric on a closed connected manifold of any dimension $n\ge3$ the minimal hypersurfaces with optimal regularity are dense, and they are equidistributed on average in the sense of \eqref{equi}.
+\end{theorem}
+
+For $m=n-1$, $3\le n\le7$ and generic metrics, \eqref{equi} is the main theorem of \cite{MNS}. The authors ask there whether the
+hypersurfaces realizing the widths are the ones that become equidistributed. Li \cite{Li} proved that these are dense for generic metrics if $3\le n\le7$. Theorem~\ref{main} says that they are equidistributed on average, for
+almost every metric and in all dimensions and codimensions. The integers $p_i$ may repeat, and we do not claim that the single measures $\|V_i\|/\|V_i\|(M)$ converge.
+
+\begin{corollary}\label{dense}
+For almost every metric and every $1\le m\le n-1$ the union of the supports of all $V\in\IV_m(g)$ is dense in $M$. In particular there are
+infinitely many such supports.
+\end{corollary}
+\begin{proof}
+If a nonempty open set $U$ misses all supports, let $\varphi\ge0$ be continuous with support in $U$ and $\varphi\neq0$. Then \eqref{equi}
+with $k=\varphi g$ gives $0=m\int\varphi\,d\vol_g/\vol_g(M)>0$. A stationary integral varifold has density at least $1$ at each point of its
+support, so the support is a closed set with finite $\mathcal H^m$ measure and has empty interior. A finite union of such sets is not dense.
+\end{proof}
+
+The next theorem is local and holds for arbitrary paths of metrics.
+
+\begin{theorem}\label{local}
+Let $(g_t)_{t\in I}$ be a smooth path of metrics on $M$ over an interval $I$ that does not depend on $t$ outside an open set $U\subset M$. For almost every $t\in I$ with
+$\frac{d}{dt}\vol_{g_t}(M)\neq0$ and every $1\le m\le n-1$ there are infinitely many $p$ such that $\omega_p(g_t)$ is realized by some
+$V\in\IV_m(g_t)$ with $\|V\|(U)>0$.
+\end{theorem}
+
+For example, let $g$ be any metric and let $\varphi\ge0$ be a nonzero smooth function. For almost every $t\in\R$ the metric $e^{2t\varphi}g$ has minimal submanifolds of
+every dimension that meet $\{\varphi>0\}$. Theorem~\ref{local} also gives a direct proof of Corollary~\ref{dense}. Fix a metric $h$ and a smooth function $\varphi\ge0$ with $\{\varphi>0\}=U$. For every $g$ Theorem~\ref{local} applies to the path $g+t\varphi h$ as long as it consists of metrics. So the segment $\{t\varphi h:0\le t\le1\}$ is a probe for the set of metrics without minimal submanifolds of some dimension that meet $U$, and it suffices to consider a countable base of open sets $U$.
+
+In a conformal class we have the following version.
+
+\begin{theorem}\label{conf}
+Let $g_0$ be a metric on $M$. For almost every $u\in C^\infty(M)$ and every $1\le m\le n-1$ the metric $g=e^{2u}g_0$ has integers
+$p_i\to\infty$ and $V_i\in\IV_m(g)$ realizing $\omega_{p_i}(g)$ such that $\sum_{i\le q}\|V_i\|\big/\sum_{i\le q}\|V_i\|(M)$ converges weakly to
+$\vol_g/\vol_g(M)$. In particular the conclusion of Corollary~\ref{dense} holds for $g$.
+\end{theorem}
+
+\paragraph{Idea of the proof.} Fix a path $g_t$ over a compact interval. The normalized widths $h_p(t)=p^{-(n-m)/n}\omega_p(g_t)$ are Lipschitz with a constant independent of
+$p$, and by the Weyl law they converge to $f(t)=a_{n,m}\vol_{g_t}(M)^{m/n}$. Hence $h_p'$ converges to $f'$ weakly-$*$ in $L^\infty$. This is much weaker than
+convergence almost everywhere, but it suffices. We show that $h_p'(t)$, wherever it exists, is an average of the normalized first variations
+of mass of varifolds realizing $\omega_p(g_t)$. If none of these varifolds, for $p$ large, charges the set $U$ where the metric moves, then
+$h_p'(t)=0$. If this happens on a set $B$ of parameters, then $\int_Bf'=\lim\int_Bh_p'=0$, and Theorem~\ref{local}
+follows. For Theorem~\ref{main} we use an infinite-dimensional probe and Mazur's lemma.
+
+The proof of density in \cite{IMN} uses that for a bumpy metric the areas of minimal hypersurfaces form a countable set, so that a width that changes must be realized by a hypersurface in the region where the metric changes. The proof of equidistribution in \cite{MNS} computes the derivative of a width. By White's structure theorem \cite{White} the family of
+metrics can be perturbed so that all minimal hypersurfaces involved are smooth and nondegenerate for almost every parameter. In \cite{MNS} the lack of
+differentiability of the widths is called a serious technical issue. Li \cite{Li} replaced nondegeneracy by compactness of the set of min-max hypersurfaces, and this gave infinitely many, but not density. De Rosa and Halavati \cite{DRH} compute derivatives of anisotropic widths at almost every parameter in
+codimension one, after a small perturbation of the family and again with smooth nondegenerate hypersurfaces. We prove an envelope theorem that needs no smoothness, no
+nondegeneracy and no perturbation.
+
+\begin{theorem}\label{envelope}
+Let $(g_t)$ be a smooth path of metrics, $p\ge1$, and suppose that $\omega(t)=\omega_p(g_t)$ is differentiable at an interior point $t_0$ of the parameter interval. Put
+$k=\partial_tg_t|_{t=t_0}$. There are $V^-,V^+\in\IV_m(g_{t_0})$ realizing $\omega(t_0)$ with
+\[
+ \tfrac12\int_G\tr_Sk\,dV^-(x,S)\;\le\;\omega'(t_0)\;\le\;\tfrac12\int_G\tr_Sk\,dV^+(x,S).
+\]
+\end{theorem}
+
+The widths are locally Lipschitz along smooth paths, so this applies to almost every parameter.
+
+\paragraph{Almost every and generic.} The metrics for which the conclusion of Theorem~\ref{main} holds contain a Borel set whose complement in $\Met$ is shy. So they are dense in $\Met$. We do not know whether they form a
+residual set in the sense of Baire. The theorems of \cite{IMN,MNS,Li,LW} hold for residual sets. Neither notion implies the other.
+
+\section{Widths and their properties}\label{inputs}
+\paragraph{Widths.} Let $\Cyc$ be the space of mod $2$ integral $m$-cycles in $M$ with the flat topology, and $\Cyc_0$ the path component of zero. For $T\in\Cyc$
+let $\M_g(T)$ be its mass and $|T|_g$ the associated integral varifold. Let $q:M\to S^n$ be a smooth map that collapses the complement of a small ball to a
+point and has degree one mod $2$, and let $\lambda\in H^{n-m}(\Cyc_0;\Z_2)$ be the pullback under $q_\#$ of the generator of
+$H^{n-m}(\mathcal Z_m(S^n;\Z_2);\Z_2)\cong\Z_2$. A $p$-sweepout is a flat-continuous map $\Phi:X\to\Cyc_0$ from a finite cubical complex $X$ with
+$(\Phi^*\lambda)^p\neq0$, bounded mass and no concentration of mass. Then
+\[ \omega_p(g)=\inf_\Phi\ \sup_{x\in X}\M_g(\Phi(x)) . \]
+These are the definitions of Wu \cite{Wu}, after Gromov \cite{Gromov}, Guth \cite{Guth} and Liokumovich, Marques and Neves \cite{LMN}. Whether $\Phi$ is a $p$-sweepout does
+not depend on $g$. We use the following facts, where $\alpha=(n-m)/n$.
+
+\begin{itemize}
+\item[(L)] If $\delta\ge0$ and $g\le g'\le(1+\delta)^2g$, then $\omega_p(g)\le\omega_p(g')\le(1+\delta)^m\omega_p(g)$, because masses satisfy the same inequalities.
+\item[(W)] $p^{-\alpha}\omega_p(g)\to a_{n,m}\vol_g(M)^{m/n}$ as $p\to\infty$, with a constant $a_{n,m}>0$, for every $g\in\Met$ \cite[Theorem 1.1]{Wu}.
+For $m=n-1$ this is due to Liokumovich, Marques and Neves \cite{LMN}, for $m=1$ to Guth and Liokumovich \cite{GL} and Staffa \cite{Staffa}.
+\item[(D)] In the definition of $\omega_p$ it suffices to take mass-continuous $p$-sweepouts on $(n-m)p$-dimensional subcomplexes of cubical
+subdivisions of $[0,1]^{2(n-m)p+1}$ \cite[Lemma 2.3]{Wu}.
+\item[(P)] $0<\omega_1(g)\le\omega_p(g)$ for all $p\ge1$ \cite{Gromov,Guth}. The second inequality holds because a $p$-sweepout is a $1$-sweepout.
+\end{itemize}
+
+\paragraph{The varifolds that we use.} For $z\in M$ and $0<s<r$ let $A(z;s,r)=\{x\in M:s<\operatorname{dist}_g(x,z)<r\}$. Fix $p$ and put $c=3^{2(n-m)p+1}$. An \emph{admissible family} consists of $c$ annuli $A_i=A(z;s_i,r_i)$ with a common center $z$ and
+$r_{i+1}\le s_i/5$ for $1\le i<c$. A stationary varifold $V$ is \emph{stable} in an open set if the second variation of mass is nonnegative for all smooth vector fields with compact support in this set. We define a set $\mathcal V_p(g)\subset\IV_m(g)$. If $m\le n-2$ or $n=2$, let $\mathcal V_p(g)=\IV_m(g)$.
+If $m=n-1\ge2$, let $\mathcal V_p(g)$ be the set of $V\in\IV_{n-1}(g)$ such that
+\begin{itemize}
+\item $\spt\|V\|$ is a smooth embedded hypersurface outside a closed set of dimension at most $n-8$, which is empty if $n\le7$, and
+\item for every admissible family, $V$ is stable in at least one of its annuli.
+\end{itemize}
+The second condition is property (m) of Li \cite[Lemma 3.2]{Li}, up to the constants. A similar property, with almost minimizing in place of stable, is used by Zhang and Zhu \cite[Section 3]{ZZ} in every codimension for $m\ge2$.
+
+\begin{lemma}\label{class}
+\begin{itemize}
+\item[(C)] If $g_j\to g$ in $\Met$ and $V_j\in\mathcal V_p(g_j)$ have masses in a compact subset of $(0,\infty)$, then a subsequence converges to
+some $V\in\mathcal V_p(g)$, and the masses converge.
+\item[(E)] Let $V\ne0$ be a stationary varifold of $(M,g)$ such that every admissible family contains an annulus in which $V$ is almost minimizing (Definition~\ref{am}). Then $V\in\mathcal V_p(g)$.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+(C) We first note that Allard's compactness theorem \cite[Theorem 6.4]{Allard} holds for converging metrics. Pass to a subsequence with $\|g_j-g\|_{C^j}\le2^{-j^2}$. Then there is a smooth family $g(t)$, $|t|<1$, with $g(t)=g$ for $t\le0$ and $g(t)=g_j$ for $t$ near $2^{-j}$. In $M\times(-1,1)$ with the metric
+$dt^2+g(t)$ the slices $t=2^{-j}$ and $t=0$ are totally geodesic. So the $V_j$, placed in the slices $t=2^{-j}$, are stationary there, and the theorem for a fixed metric applies. It gives a stationary integral varifold in the slice $t=0$. The same reduction works locally.
+
+So a subsequence converges to a stationary integral varifold $V$ of $(M,g)$. Masses converge because $G$ is compact, and $V\neq0$. This is all if $m\le n-2$ or $n=2$. Let $m=n-1\ge2$. We follow Li \cite[Proposition 3.1]{Li}. Let $A(z;s_i,r_i)$, $1\le i\le c$, be an
+admissible family for $g$. The same numbers define an admissible family for each $g_j$. After passing to a subsequence there is one $i$ such
+that every $V_j$ is stable in the annulus with the numbers $s_i,r_i$ for $g_j$. A compact subset of $A=A(z;s_i,r_i)$ lies in these annuli for
+large $j$. The second variation for a fixed vector field is continuous in the metric and the varifold, so $V$ is stable in $A$. By the
+compactness theorem of Schoen and Simon \cite[Theorem 2]{SS}, see \cite[Proposition 2.1 and Remark 2.2]{Li}, $V$ has optimal regularity in
+$A$. This theorem is local, and multiplicities do no harm: if $R_j$ is the regular part of $V_j$ with multiplicity one, then $R_j$ is stationary and stable, and $R_j\le V_j\le QR_j$ on compact subsets of $A$ with a constant $Q$, by monotonicity. If there were annuli $A(z;s,r)$ with arbitrarily small $r$ in which $V$ is not stable or not optimally regular, we could select an
+admissible family of them. So for some $r(z)>0$ the varifold $V$ is stable and optimally regular in $A(z;s,r(z))$ for all $0<s<r(z)$. If $n\ge8$, adding the
+point $z$ does not change the bound $n-8$. If $n\le7$, then $V$ has at most the one singular point $z$ in $B(z,r(z))$, and its regular part is stable. A stable integral varifold of codimension one whose singular set has $\mathcal H^{n-2}$ measure zero has optimal regularity, by a theorem of Wickramasekera \cite[Section 1, Theorem, (c) and (b)]{Wic}.
+So there is no singularity at $z$. Finitely many of these balls cover $M$.
+
+(E) Let $z\in M$. If there were annuli $A(z;s,r)$ with arbitrarily small $r$ in which $V$ is not almost minimizing, we could select an
+admissible family of them. So $V$ is almost minimizing in annuli, and $V$ is integral by Theorem~\ref{amint}. By Lemma~\ref{amstable} it is
+stable where it is almost minimizing. In codimension one it has optimal regularity by Proposition~\ref{codimone}.
+\end{proof}
+
+Let $\Sc_p(g)$ be the set of $V\in\mathcal V_p(g)$ with $\|V\|(M)=\omega_p(g)$. By (L) the function $\omega_p$ is continuous on $\Met$, so (C) gives:
+\begin{equation}\label{usc}
+\text{if }g_j\to g\text{ and }V_j\in\Sc_p(g_j),\text{ then a subsequence of }(V_j)\text{ converges to an element of }\Sc_p(g).
+\end{equation}
+In particular $\Sc_p(g)$ is compact. We prove Theorems~\ref{main} to \ref{envelope} with varifolds in $\Sc_p(g)$. This gives Theorem~\ref{hyper} as well. In particular Theorem~\ref{envelope} for a constant path shows that $\Sc_p(g)\neq\emptyset$. Existence and regularity of varifolds realizing the widths are due to Almgren, Pitts and Schoen and Simon, and the stability condition to Li.
+
+\paragraph{First variation of mass in the metric.} For $k\in E$ and a varifold $V$ put $D_k(V)=\frac12\int_G\tr_Sk\,dV(x,S)$, where $\tr_Sk=\tr_{S,g}k$ is the trace
+of $k|_S$ with respect to $g$, a continuous function of $(g,x,S)$. If $g_t$ is a smooth path with $\partial_tg_t|_{t=0}=k$, then for each $T\in\Cyc$
+\begin{equation}\label{firstvar}
+\M_{g_t}(T)=\M_{g_0}(T)+tD_k(|T|_{g_0})+O(t^2)\,\M_{g_0}(T),
+\end{equation}
+with a constant that depends only on the path. The function $D_k$ is weak-$*$ continuous. In the same way
+\begin{equation}\label{volvar}
+\frac{d}{dt}\vol_{g_t}(M)=\frac12\int_M\tr_{g_t}(\partial_tg_t)\,d\vol_{g_t}.
+\end{equation}
+
+\section{From derivatives of widths to minimal submanifolds}
+In this section we assume Theorem~\ref{envelope}, which is proved in Section~\ref{env}. For a compact set $K$ of varifolds let $\cconv K$ be its weak-$*$ closed convex hull.
+
+\begin{lemma}\label{grad}
+Let $g_s$, $s$ in an open subset of $\R^N$, be a smooth family of metrics, $k_i=\partial_{s_i}g_s$, and let $s\mapsto\omega_p(g_s)$ be differentiable at $s$.
+There is $W\in\conv\Sc_p(g_s)$ with $\partial_{s_i}\omega_p(g_s)=D_{k_i}(W)$ for $i=1,\dots,N$.
+\end{lemma}
+\begin{proof}
+The set $K=\{(D_{k_i}(V))_i:V\in\Sc_p(g_s)\}\subset\R^N$ is compact, and so is $\conv K$. If $\nabla\omega_p(g_s)\notin\conv K$, there is $v\in\R^N$
+with $v\cdot\nabla\omega_p(g_s)<v\cdot y$ for all $y\in K$. The derivative of $t\mapsto\omega_p(g_{s+tv})$ at $0$ is $v\cdot\nabla\omega_p(g_s)$, so $V^-$ in
+Theorem~\ref{envelope} contradicts this.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{local}]
+Fix $m$. We may assume that $I$ is compact. By (L) the functions $h_p(t)=p^{-\alpha}\omega_p(g_t)$ are Lipschitz with a common constant once they are bounded, and by (W)
+they converge pointwise to $f(t)=a_{n,m}\vol_{g_t}(M)^{m/n}$. So $h_p\to f$ uniformly, the $h_p'$ are bounded in $L^\infty(I)$, and $h_p'\to f'$ weakly-$*$ in $L^\infty(I)$.
+
+For $j\in\N$ let $B_j$ be the set of $t\in I$ such that $\|V\|(U)=0$ for all $V\in\Sc_p(g_t)$ and all $p\ge j$. Choose continuous functions $0\le\chi_1\le\chi_2\le\dots$ with
+$\chi_l\to1_U$ pointwise. The complement of $B_j$ is the union over $p\ge j$ and $l\ge1$ of the sets $\{t:\int\chi_l\,d\|V\|\ge1/l\text{ for some }V\in\Sc_p(g_t)\}$, which are closed by \eqref{usc}. So
+$B_j$ is a Borel set. Let $p\ge j$ and let $t\in B_j$ be a point where $h_p$ is differentiable. The tensor $\partial_tg_t$ vanishes outside $U$, so
+$D_{\partial_tg_t}(V)=0$ for all $V\in\Sc_p(g_t)$, and $h_p'(t)=0$ by Theorem~\ref{envelope}. For every Borel set $A\subset B_j$ we get
+$\int_Af'\,dt=\lim_p\int_Ah_p'\,dt=0$. So $f'=0$ almost everywhere on $B_j$. Since $f'(t)=0$ if and only if $\frac d{dt}\vol_{g_t}(M)=0$, the theorem follows by taking the union over $j$ and over the finitely many $m$.
+\end{proof}
+
+\section{The envelope theorem}\label{env}
+We fix $g=g_{t_0}$ and write $\M$ for $\M_g$ and $|T|$ for $|T|_g$. Let $\mathbf F$ be Pitts' metric on varifolds \cite[2.1]{Pitts}. On sets of bounded mass it induces the
+weak-$*$ topology, and
+\begin{equation}\label{FM}
+\mathbf F(|S|,|T|)\le\M(S-T)\qquad(S,T\in\Cyc).
+\end{equation}
+A map into $\Cyc$ is $\mathbf F$-continuous if it is continuous for the flat metric and for $\mathbf F(|S|,|T|)$. Mass-continuous maps are $\mathbf F$-continuous, and $\mathbf F$-continuous maps on compact spaces have bounded mass and no concentration of mass, because $m\ge1$. All homotopies below are homotopies in the flat topology.
+
+\subsection{Tools}
+\begin{itemize}
+\item[(T1)] \emph{Interpolation} \cite[Theorem 2.10]{LMN}, \cite[Theorem 13.1]{MNW}. Let $X$ be a finite cubical complex and $\Phi:X\to\Cyc$ an $\mathbf F$-continuous map. For each $\eta>0$ there is a mass-continuous map
+$\Phi^\eta:X\to\Cyc$, homotopic to $\Phi$, with $\M(\Phi^\eta(x))\le\M(\Phi(x))+\eta$ and $\mathbf F(|\Phi^\eta(x)|,|\Phi(x)|)\le\eta$ for all $x\in X$.
+\item[(T2)] \emph{Almgren extension} \cite[Theorem 2.11]{LMN}. For each $N'$ there are $C_0,\nu_0>0$ such that every map $\varphi$ from the vertices of a subcomplex $Y$ of a cubical subdivision of $[0,1]^{N'}$ to $\Cyc$ with
+$\M(\varphi(y)-\varphi(y'))\le\nu\le\nu_0$ for adjacent $y,y'$ extends to a mass-continuous map $\hat\varphi:Y\to\Cyc$ with $\M(\hat\varphi(x)-\hat\varphi(y))\le C_0\nu$ for $x,y$ in a common cell.
+\item[(T3)] \emph{Homotopy} \cite[Proposition 2.12]{LMN}, \cite[Proposition 3.5 and Appendix A]{MN}, see also \cite[Theorem 2.3]{GL}. For each $N'$ there is $\eta_0>0$ such that any two flat-continuous maps $\Phi_1,\Phi_2:Y\to\Cyc$ on a subcomplex $Y$ as in (T2) with $\sup_Y\F(\Phi_1-\Phi_2)<\eta_0$ are homotopic. The number $\eta_0$ depends only on $M$ and $N'$, not on $Y$ or its subdivision.
+\item[(T4)] \emph{Tightening} \cite[4.3]{Pitts}, \cite[Section 15]{MNW}, \cite[3.6]{MNI}. For each $A>0$ there is a map $h$ of $\{V:\|V\|(M)\le A\}$ into itself, continuous for $\mathbf F$, with $h(V)=V$ if $V$ is stationary and $\|h(V)\|(M)<\|V\|(M)$ otherwise. On $\{T\in\Cyc:\M(T)\le A\}$ with the metric $\F(S-T)+\mathbf F(|S|,|T|)$ there is a continuous map $\hat h$ into itself, homotopic to the identity through continuous maps, with $|\hat h(T)|=h(|T|)$.
+\end{itemize}
+
+The paper \cite{LMN} makes an assumption on the homology of $M$, which includes that $M$ is connected. This assumption is not used in the proofs of (T1)--(T3), see \cite[Theorem 3.1]{ZZ} for $m\ge2$ and \cite[Lemmas 2.3 and 2.4]{Wu} for all $m$. The subdivisions in \cite{LMN} have side lengths $3^{-l}$, and after a change of scale this is no restriction.
+
+The bound at each point in (T1) is obtained as follows. The cited theorems give maps $\varphi_i$ on the vertices of finer and finer subdivisions of $X$, with fineness tending to zero, $\sup\F(\varphi_i-\Phi)\to0$ and $\M(\varphi_i)\le\sup_X\M(\Phi)+\delta_i$ with $\delta_i\to0$. The construction in \cite[Appendix A]{LMN} proceeds cell by cell, and the
+supremum may be taken over a small cell that contains the given vertex, see \cite[Theorem 13.1(i)]{MNW} and \cite[Appendix A]{ZZ}. One can also deduce this from the bound by $\sup_X\M(\Phi)$. Let $L=\sup_X\M(\Phi)$, and let $\sigma(a)$, $0\le a\le L$, be a continuous family of round $m$-spheres of mass $a$ in a large round sphere $S^n$, with $\sigma(0)=0$. Apply the theorem in the disjoint union of $M$ and $S^n$
+to $x\mapsto\Phi(x)+\sigma(L-\M(\Phi(x)))$, a map with constant mass $L$. Mass is lower semicontinuous, uniformly near the compact family $\sigma([0,L])$. So the parts in $S^n$ have mass at least $L-\M(\Phi(x))-o(1)$, and the parts in $M$ have mass at most $\M(\Phi(x))+o(1)$, uniformly in $x$. Now $\M(\varphi_i(x))\le\M(\Phi(x))+o(1)$ and $\F(\varphi_i(x)-\Phi(x))\to0$ give
+$\mathbf F(|\varphi_i(x)|,|\Phi(x)|)\to0$, uniformly because $\Phi(X)$ is compact \cite[2.1(20)]{Pitts}. Then use (T2) and (T3).
+
+\begin{definition}\label{am}
+Let $U\subset M$ be open and $\eps,\delta>0$. Let $\mathfrak A(U;\eps,\delta)$ be the set of $T\in\Cyc$ with the following property. If $T=T_0,T_1,\dots,T_q$ is a finite sequence in $\Cyc$ with $\spt(T_i-T)\subset U$,
+$\M(T_i-T_{i-1})\le\delta$ and $\M(T_i)\le\M(T)+\delta$ for all $i$, then $\M(T_q)\ge\M(T)-\eps$. A varifold $V$ is \emph{almost minimizing in $U$} if for every $\eps>0$ there are $\delta>0$ and $T\in\mathfrak A(U;\eps,\delta)$ with $\mathbf F(|T|,V)<\eps$. It is \emph{almost minimizing in annuli} if for each $z\in M$ there is $r(z)>0$ such that $V$ is almost minimizing in $A(z;s,r)$ for all $0<s<r<r(z)$.
+\end{definition}
+
+\subsection{Localized deformation}
+\begin{proposition}\label{localdef}
+Let $N=2(n-m)p+1$ and $c=3^N$. Let $\mathcal K$ be a compact set of $m$-varifolds such that for each $V\in\mathcal K$ there is an admissible family of $c$ annuli in none of which $V$ is almost minimizing. There are $r,\kappa>0$ such that the following holds for every $\varrho>0$, every subcomplex $X$ of a cubical subdivision of $[0,1]^N$ and every mass-continuous map $\Phi:X\to\Cyc$. There is a mass-continuous map $\Psi:X\to\Cyc$, homotopic to $\Phi$, with
+\begin{align*}
+\M(\Psi(x))&\le\M(\Phi(x))+\varrho&&\text{for all }x\in X,\\
+\M(\Psi(x))&\le\M(\Phi(x))-\kappa&&\text{if }\mathbf F(|\Phi(x)|,\mathcal K)\le r .
+\end{align*}
+\end{proposition}
+The constants $r$ and $\kappa$ do not depend on $\varrho$, and this is essential for us. The proof follows the idea of Almgren and Pitts \cite[Theorem 4.10]{Pitts}, with the greedy choice of annuli of Li \cite[Lemma 3.1]{Li}.
+
+\begin{proof}
+\emph{Step 1: families of annuli.} Let $V\in\mathcal K$ and let $A_i=A(z;s_i,r_i)$, $i=1,\dots,c$, be an admissible family in none of which $V$ is almost minimizing. If some $\eps_V>0$ is such that no $T\in\Cyc$ satisfies $\mathbf F(|T|,V)<\eps_V$, there is nothing to show for $V$. Otherwise $V$ is almost minimizing in the empty set, so no $A_i$ is empty. For $i<j$ we have
+$\operatorname{dist}(A_i,A_j)\ge s_i-r_j\ge4r_j\ge2\operatorname{diam}A_j$. Since the $A_i$ are nonempty and open, this gives
+\begin{equation}\label{sep}
+\operatorname{dist}(A_i,A_j)\ge2\min\{\operatorname{diam}A_i,\operatorname{diam}A_j\}>0\qquad(i\neq j).
+\end{equation}
+By Definition~\ref{am} there is $\eps_V>0$ such that for each $T\in\Cyc$ with $\mathbf F(|T|,V)<\eps_V$, each $i$ and \emph{each} $\delta>0$ there is a finite sequence $T=T_0,\dots,T_q$ in $\Cyc$ with
+\begin{equation}\label{path}
+\spt(T_l-T)\subset A_i,\quad \M(T_l-T_{l-1})\le\delta,\quad \M(T_l)\le\M(T)+\delta,\quad \M(T_q)<\M(T)-\eps_V .
+\end{equation}
+Cover $\mathcal K$ by finitely many balls $\{\mathbf F(\cdot,V_a)<\eps_{V_a}/2\}$. Let $\bar\eps=\min_a\eps_{V_a}$, $r=\bar\eps/4$ and $\kappa=\bar\eps/2$. If $\mathbf F(|T|,\mathcal K)<2r$, then $\mathbf F(|T|,V_a)<\eps_{V_a}$ for some $a$, and we attach to $T$ the $c$ annuli of one such $V_a$.
+
+\emph{Step 2: choice of annuli.} Let $\eta,\delta>0$ be small, to be fixed at the end. Subdivide $X$ so finely that $\M(\Phi(x)-\Phi(y))\le\eta$ for $x,y$ in a common cell. Let $\ell$ be the side length of the cells. Call a vertex $v$ \emph{active} if $\mathbf F(|\Phi(v)|,\mathcal K)<2r$, and call two vertices neighbours if they are distinct and lie in a common cell. A vertex has at most $3^N-1=c-1$ neighbours. An active vertex $v$ has the family of $c$ annuli attached to $\Phi(v)$.
+
+We choose for each active vertex $v$ an annulus $\alpha(v)$ of its family such that $\alpha(v)\cap\alpha(w)=\emptyset$ for active neighbours $v,w$. Take an annulus of smallest diameter among all annuli in the families of all active vertices. Let $v$ be a vertex whose family contains it, and let it be $\alpha(v)$. In the family of each neighbour $w$ of $v$ delete the annuli that meet $\alpha(v)$. At most one annulus is deleted from each family, because two of them would have distance at most $\operatorname{diam}\alpha(v)$, which is at most the smaller of their diameters, against \eqref{sep}. Now remove $v$ and repeat with the remaining active vertices and their remaining families. A family loses at most one annulus for each neighbour of its vertex, so it is never empty before its vertex is chosen.
+
+\emph{Step 3: the deformation.} For each active $v$ let $T^v_0=\Phi(v),T^v_1,\dots,T^v_{q_v}$ be a sequence as in \eqref{path} for the annulus $\alpha(v)$ and the number $\delta$. Let $\theta_v:X\to[0,1]$ be continuous with $\theta_v(x)=1$ if $|x-v|_\infty\le\ell/2$ and $\theta_v(x)=0$ if $|x-v|_\infty\ge3\ell/4$. If $\theta_v(x)>0$, then $v$ is a vertex of the smallest cell that contains $x$. So the active $v$ with $\theta_v(x)>0$ are pairwise neighbours, there are at most $2^N$ of them, and their annuli $\alpha(v)$ are pairwise disjoint. For $\tau\in[0,1]$ put
+\[
+\Psi_\tau(x)=\Phi(x)+\sum_{v\text{ active},\ \theta_v(x)>0}\bigl(T^v_{l(v)}-\Phi(v)\bigr),\qquad l(v)=\lfloor\tau\,\theta_v(x)\,q_v\rfloor .
+\]
+This is a cycle, and it differs from $\Phi(x)$ only in the annuli $\alpha(v)$ of the sum. In $\alpha=\alpha(v)$ we have
+\begin{align*}
+\M(\Psi_\tau(x)\llcorner\alpha)&\le\M(T^v_{l(v)}\llcorner\alpha)+\M((\Phi(x)-\Phi(v))\llcorner\alpha)\\
+&=\M(T^v_{l(v)})-\M(\Phi(v)\llcorner(M\setminus\alpha))+\M((\Phi(x)-\Phi(v))\llcorner\alpha)\\
+&\le\M(\Phi(v)\llcorner\alpha)+\delta-\sigma_v+\M((\Phi(x)-\Phi(v))\llcorner\alpha)\ \le\ \M(\Phi(x)\llcorner\alpha)+\delta-\sigma_v+2\eta ,
+\end{align*}
+where $\sigma_v=\bar\eps$ if $l(v)=q_v$ and $\sigma_v=0$ otherwise. Summing over the disjoint annuli we get
+\begin{equation}\label{massest}
+\M(\Psi_\tau(x))\le\M(\Phi(x))+2^N(\delta+2\eta)-\sum_v\sigma_v .
+\end{equation}
+Let $\tau=1$ and $\mathbf F(|\Phi(x)|,\mathcal K)\le r+\eta$. Some vertex $v$ of the smallest cell containing $x$ has $|x-v|_\infty\le\ell/2$. By \eqref{FM} $\mathbf F(|\Phi(v)|,\mathcal K)\le r+2\eta<2r$ if $\eta<r/2$. So $v$ is active, $\theta_v(x)=1$, $l(v)=q_v$, and the last sum in \eqref{massest} is at least $\bar\eps$.
+
+\emph{Step 4: continuity.} The map $(x,\tau)\mapsto\Psi_\tau(x)$ jumps when an index $l(v)$ changes. Choose a cubical subdivision of $X\times[0,1]\subset[0,1]^{N+1}$ so fine that on each cell every function $\tau\theta_v(x)q_v$ varies by less than $1$ and $\Phi$ varies by at most $\eta$ in mass. If $(x,\tau)$ and $(x',\tau')$ lie in a common cell, then all indices differ by at most $1$, and at most $2^{N+1}$ vertices $v$ occur, so
+$\M(\Psi_\tau(x)-\Psi_{\tau'}(x'))\le\nu:=\eta+2^{N+1}\delta$. By (T2) the restriction of $\Psi$ to the vertices of this subdivision extends to a mass-continuous map $H:X\times[0,1]\to\Cyc$ that varies by at most $C_0\nu$ on each cell. Since $\Psi_0=\Phi$, the map $H(\cdot,0)$ has mass distance at most $C_0\nu+\eta$ from $\Phi$. For $\eta,\delta$ small it is homotopic to $\Phi$ by (T3), and so is $\Psi:=H(\cdot,1)$.
+
+Let $x\in X$ and let $x'\in X$ be a vertex of a cell of the new subdivision that contains $x$. Then $\M(\Psi(x))\le\M(\Psi_1(x'))+C_0\nu$ and $\M(\Phi(x'))\le\M(\Phi(x))+\eta$. With \eqref{massest} at $x'$ this gives
+\[
+\M(\Psi(x))\le\M(\Phi(x))+\varrho',\qquad\varrho'=\eta+C_0\nu+2^N(\delta+2\eta),
+\]
+and $\M(\Psi(x))\le\M(\Phi(x))+\varrho'-\bar\eps$ if $\mathbf F(|\Phi(x)|,\mathcal K)\le r$, because then $\mathbf F(|\Phi(x')|,\mathcal K)\le r+\eta$. Finally choose $\eta$ and $\delta$ so small that $\eta<r/2$, that $\nu$ and $C_0\nu+\eta$ are below the thresholds in (T2) and (T3), and that $\varrho'\le\min\{\varrho,\bar\eps/2\}$. This is possible because $\bar\eps$, $r$, $C_0$ and the thresholds do not depend on $\eta$ and $\delta$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{envelope}}
+It suffices to find $V^-$, since the path $t\mapsto g_{2t_0-t}$ then gives $V^+$. Let $t_0=0$, $b=\omega'(0)$ and $D=D_k$. We write $D(T)=D(|T|)$ for cycles. We show that some $V^-\in\Sc_p(g)$ has $D(V^-)\le b$. Suppose not. By (C) there are $\eps>0$ and $\delta\in(0,\omega(0))$ such that
+\begin{equation}\label{gap}
+D(V)\ge b+4\eps\quad\text{for all }V\in\mathcal V_p(g)\text{ with }\bigl|\|V\|(M)-\omega(0)\bigr|\le\delta .
+\end{equation}
+Let $\mathcal K$ be the set of stationary varifolds $V$ with $\bigl|\|V\|(M)-\omega(0)\bigr|\le\delta$ and $D(V)\le b+3\eps$. It is compact, and by \eqref{gap} it contains no element of $\mathcal V_p(g)$. All $V\in\mathcal K$ are nonzero. So by (E) each $V\in\mathcal K$ has an admissible family in none of whose annuli it is almost minimizing, and Proposition~\ref{localdef} applies to $\mathcal K$. Let $r,\kappa$ be its constants. If $\mathcal K=\emptyset$, case (iii) below does not occur, and we take $\Psi=\Phi''$ there.
+
+\emph{Sweepouts.} For small $t>0$ let $\Phi_t:X_t\to\Cyc_0$ be a mass-continuous $p$-sweepout as in (D) with $\M_{g_t}(\Phi_t(x))\le\omega(t)+t^2$ for all $x$. By \eqref{firstvar} and $\omega(t)=\omega(0)+bt+o(t)$ we have
+\begin{equation}\label{margin}
+\M(\Phi_t(x))\le\omega(0)+t\,\bigl(b-D(\Phi_t(x))\bigr)+o(t)\qquad\text{uniformly in }x\in X_t .
+\end{equation}
+Since $D$ is bounded on sets of bounded mass, $\M(\Phi_t(x))\le\omega(0)+C_1t$ with $C_1$ independent of $t$ and $x$. Let $h,\hat h$ be the maps in (T4) for $A=\omega(0)+1$ and put $\Phi_t'=\hat h\circ\Phi_t$. This map is $\mathbf F$-continuous and homotopic to $\Phi_t$, and $\M(\Phi'_t(x))\le\M(\Phi_t(x))$.
+
+\emph{Claim.} There are $\delta'>0$ and $t_1>0$ such that for $0<t<t_1$ and $x\in X_t$ the conditions $\M(\Phi'_t(x))\ge\omega(0)-\delta'$ and $D(\Phi_t(x))\le b+2\eps$ imply $\mathbf F(|\Phi'_t(x)|,\mathcal K)\le r/2$.
+
+Otherwise there are $t_j\to0$ and $x_j\in X_{t_j}$ with $\M(\Phi'_{t_j}(x_j))\ge\omega(0)-1/j$, $D(\Phi_{t_j}(x_j))\le b+2\eps$ and $\mathbf F(|\Phi'_{t_j}(x_j)|,\mathcal K)>r/2$. After passing to a subsequence $|\Phi_{t_j}(x_j)|\to V$, and then $|\Phi'_{t_j}(x_j)|=h(|\Phi_{t_j}(x_j)|)\to h(V)$. Here $\|V\|(M)\le\omega(0)$ and $\|h(V)\|(M)\ge\omega(0)$. So $V$ is stationary with mass $\omega(0)$ and $h(V)=V$. Also $D(V)\le b+2\eps$. Hence $V\in\mathcal K$, a contradiction.
+
+\emph{Conclusion.} By the claim and \eqref{margin}, for small $t$ each $x\in X_t$ satisfies at least one of the following:
+\begin{enumerate}
+\item[(i)] $\M(\Phi_t'(x))<\omega(0)-\delta'$.
+\item[(ii)] $D(\Phi_t(x))>b+2\eps$, and then $\M(\Phi'_t(x))\le\M(\Phi_t(x))\le\omega(0)-2\eps t+o(t)\le\omega(0)-\eps t$.
+\item[(iii)] $\mathbf F(|\Phi_t'(x)|,\mathcal K)\le r/2$, and $\M(\Phi_t'(x))\le\omega(0)+C_1t$.
+\end{enumerate}
+Fix such a $t$ with $\eps t<\delta'$ and $C_1t<\kappa/4$. Now let $0<\varrho<\min\{\eps t/4,\kappa/4,r/2\}$. By (T1) there is a mass-continuous map $\Phi''$, homotopic to $\Phi_t'$, with $\M(\Phi''(x))\le\M(\Phi'_t(x))+\varrho$ and $\mathbf F(|\Phi''(x)|,|\Phi'_t(x)|)\le\varrho$ for all $x$. Apply Proposition~\ref{localdef} to $\Phi''$ and $\varrho$, and let $\Psi$ be the resulting map. In cases (i) and (ii)
+\[
+\M(\Psi(x))\le\M(\Phi_t'(x))+2\varrho\le\omega(0)-\eps t+2\varrho<\omega(0)-\eps t/2 .
+\]
+In case (iii) $\mathbf F(|\Phi''(x)|,\mathcal K)\le r$, so $\M(\Psi(x))\le\omega(0)+C_1t+\varrho-\kappa<\omega(0)-\kappa/2$. Hence $\sup_{X_t}\M(\Psi)<\omega(0)$. But $\Psi$ is mass-continuous and homotopic to the $p$-sweepout $\Phi_t$, so it is a $p$-sweepout, and $\sup\M(\Psi)\ge\omega_p(g)=\omega(0)$. This contradiction proves the theorem. \qed
+
+
+\subsection{Almost minimizing varifolds are integral}\label{sec:amint}
+In this subsection we prove the two facts about almost minimizing varifolds that were used for (E) in Section~\ref{inputs}. Both are due to Pitts \cite[Theorems 3.3 and 3.13]{Pitts}. In Definition~\ref{am} the sequences move by small steps in mass, which makes the arguments short.
+
+\begin{theorem}\label{amint}
+Let $1\le m\le n-1$ and let $V$ be a stationary $m$-varifold in $(M,g)$ that is almost minimizing in annuli. Then $V$ is integral.
+\end{theorem}
+
+We use the following standard facts. If $S\in\Cyc$, then $\|S\|=\mathcal H^m\llcorner\Sigma$ for a countably $m$-rectifiable set $\Sigma$, and $|S|$ is the varifold $\mathbf v(\Sigma,1)$. Since $m\ge1$, $\|S\|$ has no atoms. A sequence $S_l\in\Cyc$ of bounded mass has a subsequence that converges in the flat topology to some $S\in\Cyc$, and then $S-S_l=\partial Q_l$ with $\M(Q_l)\to0$, by the isoperimetric inequality \cite{Federer}. Write $B(x,\rho)$ for open geodesic balls. If $W$ is a stationary varifold, then $\rho\mapsto e^{\Lambda\rho}\rho^{-m}\|W\|(B(x,\rho))$ is nondecreasing for $0<\rho<\rho_0$, where $\Lambda$ and $\rho_0$ depend only on $(M,g)$. In particular $\|W\|$ has no atoms.
+
+\begin{lemma}\label{flowsteps}
+Let $X$ be a smooth vector field on $M$ with flow $\phi_t$, let $S\in\Cyc$, and let $t_0,\delta>0$ be such that $\M(\phi_{t\#}S)\le\M(S)$ for $0\le t\le t_0$. There is a finite sequence $S=S_0,S_1,\dots,S_q=\phi_{t_0\#}S$ in $\Cyc$ with $\spt(S_j-S)\subset\spt X$, $\M(S_j-S_{j-1})\le\delta$ and $\M(S_j)\le\M(S)+\delta$ for all $j$.
+\end{lemma}
+\begin{proof}
+Fix $\tau_0\in[0,t_0]$ and put $R=\phi_{\tau_0\#}S$. We show that for $\tau\in[0,t_0]$ close to $\tau_0$ there is such a sequence from $R$ to $R'=\phi_{\tau\#}S$. Sequences can be reversed and joined, so the lemma follows by compactness of $[0,t_0]$.
+
+Let $b=|\tau-\tau_0|$. Constants $C$ below may depend on $R$, $X$, $t_0$ and $\delta$, but not on $\tau$. The map $\psi=\phi_{\tau-\tau_0}$ moves points by at most $Cb$, increases $m$-dimensional area by a factor of at most $1+Cb$, and $R'=\psi_\#R$. By the homotopy formula $R'-R=\partial Q$ with $\M(Q)\le Cb$ and $\spt Q\subset\spt X$.
+
+Since $\|R\|$ has no atoms, $M$ is covered by balls $B(x_i,\rho_i)$, $i=1,\dots,J$, with $\|R\|(B(x_i,2\rho_i))\le\delta/16$. They do not depend on $\tau$. Let $u_i=\operatorname{dist}(x_i,\cdot)$. We have
+\[
+\int_{\rho_i}^{3\rho_i/2}\M(\langle Q,u_i,s\rangle)\,ds\le\M(Q)\le Cb,\qquad
+\int_{\rho_i}^{3\rho_i/2}\|R\|(\{|u_i-s|\le Cb\})\,ds\le2Cb\,\M(R).
+\]
+So there are radii $s_i\in(\rho_i,3\rho_i/2)$ for which both integrands are at most $C'b$, with $C'$ independent of $\tau$. We choose $s_1,\dots,s_J$ one after the other, so that also the spheres $\{u_i=s_i\}$ are null sets for $\|R\|$ and $\|R'\|$ and the slices below exist. We also assume $Cb\le\min_i\rho_i/2$. Put $G_0=\emptyset$ and $G_j=\bigcup_{i\le j}B(x_i,s_i)$. Then $G_J=M$. By induction on $j$
+\[
+\partial(Q\llcorner G_j)=(R'-R)\llcorner G_j+L_j,\qquad \M(L_j)\le\sum_{i\le j}\M(\langle Q,u_i,s_i\rangle)\le JC'b .
+\]
+Define $S^j=R+\partial(Q\llcorner G_j)=R'\llcorner G_j+R\llcorner(M\setminus G_j)+L_j$. These are cycles with $S^0=R$, $S^J=R'$ and $\spt(S^j-R)\subset\spt X$. A point of $\psi^{-1}(G_j)\setminus G_j$ lies in $\{|u_i-s_i|\le Cb\}$ for some $i\le j$. Hence
+\[
+\|R'\|(G_j)\le(1+Cb)\,\|R\|(\psi^{-1}(G_j))\le\|R\|(G_j)+C''b ,
+\]
+and $\M(S^j)\le\M(R)+(C''+JC')b\le\M(S)+(C''+JC')b$. Moreover
+$S^j-S^{j-1}=(R'-R)\llcorner(G_j\setminus G_{j-1})+L_j-L_{j-1}$, so that
+\[
+\M(S^j-S^{j-1})\le\|R'\|(B(x_j,s_j))+\|R\|(B(x_j,s_j))+2JC'b\le2\,\|R\|(B(x_j,2\rho_j))+C'''b\le\delta/8+C'''b .
+\]
+For $b$ small all requirements hold.
+\end{proof}
+
+\begin{lemma}\label{amstable}
+A stationary varifold $V$ that is almost minimizing in an open set $U$ is stable in $U$.
+\end{lemma}
+\begin{proof}
+Let $X$ be a smooth vector field with compact support in $U$ and flow $\phi_t$. Suppose that the second derivative of $\|\phi_{t\#}V\|(M)$ at $t=0$ is negative. Choose $T_i\in\mathfrak A(U;\eps_i,\delta_i)$ with $\eps_i\to0$ and $\mathbf F(|T_i|,V)<\eps_i$. The functions $f_i(t)=\M(\phi_{t\#}T_i)$
+converge in $C^2$ near $t=0$ to $\|\phi_{t\#}V\|(M)$. So there are $\theta,t_0>0$ with $f_i''\le-\theta$ on $[-t_0,t_0]$ for large $i$. Replacing $X$ by $-X$ for some $i$ if necessary we may assume $f_i'(0)\le0$. Then $f_i$ is nonincreasing on $[0,t_0]$ and $f_i(t_0)\le f_i(0)-\theta t_0^2/2$. By Lemma~\ref{flowsteps} with $\delta=\delta_i$ and the definition of
+$\mathfrak A(U;\eps_i,\delta_i)$ we get $f_i(t_0)\ge f_i(0)-\eps_i$. This is false for large $i$.
+\end{proof}
+
+\begin{proposition}[Replacement]\label{replace}
+Let $V$ be a stationary varifold that is almost minimizing in the open set $U$, and let $K\subset U$ be compact with interior $K^\circ$. There is a stationary varifold $V^*$ in $M$ such that
+\begin{enumerate}
+\item[(a)] $V^*=V$ over $M\setminus K$, and $\|V^*\|(M)=\|V\|(M)$, hence $\|V^*\|(K)=\|V\|(K)$,
+\item[(b)] $V^*$ is an integral varifold over $K^\circ$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Choose $\eps_i\to0$, $\delta_i>0$ and $T_i\in\mathfrak A(U;\eps_i,\delta_i)$ with $\mathbf F(|T_i|,V)<\eps_i$. Let $\mathcal C_i$ be the set of last elements $S_q$ of finite sequences $T_i=S_0,S_1,\dots,S_q$ in $\Cyc$ with
+\begin{equation}\label{admis}
+\spt(S_j-T_i)\subset K,\qquad\M(S_j-S_{j-1})\le\delta_i,\qquad\M(S_j)\le\M(T_i)+\delta_i .
+\end{equation}
+If $S\in\mathcal C_i$, and a finite sequence starts at $S$ and satisfies \eqref{admis}, then its last element is again in $\mathcal C_i$. Let $a_i=\inf\{\M(S):S\in\mathcal C_i\}$. Since $T_i\in\mathcal C_i\cap\mathfrak A(U;\eps_i,\delta_i)$ and $K\subset U$,
+\begin{equation}\label{ai}
+\M(T_i)-\eps_i\le a_i\le\M(T_i).
+\end{equation}
+Choose $S_{i,l}\in\mathcal C_i$ with $\M(S_{i,l})\le\M(T_i)$ and $\M(S_{i,l})\to a_i$ as $l\to\infty$. After passing to subsequences $|S_{i,l}|\to V_i$ as varifolds and $S_{i,l}\to S_i$ in the flat topology, with $S_i\in\Cyc$.
+
+\emph{Step 1: $V_i$ is stationary in $K^\circ$.} Otherwise there is a smooth vector field $X$ with $\spt X\subset K^\circ$ and $\delta V_i(X)=-4\theta<0$. Let $\phi_t$ be its flow. We have $\frac{d}{dt}\M(\phi_{t\#}S)=\delta(\phi_{t\#}|S|)(X)$ for $S\in\Cyc$, and $\delta(\phi_{t\#}W)(X)$ is continuous in $(t,W)$. So there is $t_0>0$ such that $\frac d{dt}\M(\phi_{t\#}S_{i,l})\le-\theta$ for $0\le t\le t_0$ and all large $l$. By Lemma~\ref{flowsteps} with $\delta=\delta_i$ there is a sequence from $S_{i,l}$ to $\phi_{t_0\#}S_{i,l}$ with steps at most $\delta_i$, masses at most $\M(S_{i,l})+\delta_i\le\M(T_i)+\delta_i$, and all changes in $\spt X\subset K$. Hence $\phi_{t_0\#}S_{i,l}\in\mathcal C_i$. Its mass is at most $\M(S_{i,l})-\theta t_0$, which is less than $a_i$ for large $l$. This is a contradiction.
+
+\emph{Step 2: $V_i=|S_i|$ over $K^\circ$.} Lower semicontinuity of mass on open sets gives $\|S_i\|\le\|V_i\|$. Let $y\in K^\circ$. By Step 1 and monotonicity $\|V_i\|$ has no atom at $y$, so there is $s>0$ with $\overline{B(y,s)}\subset K^\circ$ and $\|V_i\|(\overline{B(y,s)})<\delta_i/4$. Then $\|S_{i,l}\|(\overline{B(y,s)})<\delta_i/4$ for large $l$. Write $S_i-S_{i,l}=\partial Q_l$ with $\M(Q_l)\to0$, and let $u=\operatorname{dist}(y,\cdot)$. For almost every $\rho\in(0,s)$ the sphere $\{u=\rho\}$ is a null set for $\|V_i\|$, $\|S_i\|$ and all $\|S_{i,l}\|$, and after passing to a subsequence $L_l=\langle Q_l,u,\rho\rangle$ satisfies $\M(L_l)\to0$. Put $B=B(y,\rho)$ and
+\[
+S'_l=S_{i,l}+\partial(Q_l\llcorner B)=S_i\llcorner B+S_{i,l}\llcorner(M\setminus B)+L_l .
+\]
+We claim that $\M(S'_l)\ge a_i$. This is clear if $\M(S_l')\ge\M(S_{i,l})$. Otherwise $\|S'_l\|(\overline B)\le\|S_{i,l}\|(\overline B)<\delta_i/4$, because the two cycles agree outside $\overline B$. So $\M(S_l'-S_{i,l})\le\delta_i/2$ and $\M(S'_l)\le\M(T_i)$. The single step from $S_{i,l}$ to $S'_l$ satisfies \eqref{admis}. Hence $S'_l\in\mathcal C_i$, which proves the claim. It follows that
+\[
+\|S_{i,l}\|(B)\le\|S_i\|(B)+\M(L_l)+\bigl(\M(S_{i,l})-a_i\bigr),
+\]
+and $l\to\infty$ gives $\|V_i\|(B)\le\|S_i\|(B)$. Together with $\|S_i\|\le\|V_i\|$ this shows that the two measures agree on $B$, and therefore on $K^\circ$. So $\|V_i\|=\mathcal H^m\llcorner\Sigma_i$ on $K^\circ$ with a countably $m$-rectifiable set $\Sigma_i$. In particular $V_i$ has density one $\|V_i\|$-almost everywhere in $K^\circ$. Being stationary there, it is rectifiable by Allard's theorem \cite{Allard}, \cite[Theorem 42.4]{Simon}, so $V_i=\mathbf v(\Sigma_i,1)$ over $K^\circ$.
+
+\emph{Step 3: the limit.} Choose $l(i)$ with $\mathbf F(|S_{i,l(i)}|,V_i)<1/i$ and put $S^*_i=S_{i,l(i)}$. After passing to a subsequence $|S_i^*|\to V^*$, and then also $V_i\to V^*$. Since $S^*_i-T_i$ is supported in $K$, $V^*=V$ over $M\setminus K$. By \eqref{ai} $\M(T_i)-\eps_i\le\M(S_i^*)\le\M(T_i)$, so $\|V^*\|(M)=\|V\|(M)$. This is (a). By Steps 1 and 2 the $V_i$ are stationary integral varifolds in $K^\circ$ with bounded mass, so (b) follows from Allard's compactness theorem \cite{Allard}, \cite[\S\,42]{Simon}.
+
+It remains to see that $V^*$ is stationary. Over $M\setminus K$ it agrees with $V$. By a partition of unity it suffices to consider vector fields $X$ with $\spt X\subset U$. Suppose $\delta V^*(X)=-4\theta<0$. As in Step 1 there are $t_0>0$ and, for large $i$, a sequence from $S_i^*$ to $\phi_{t_0\#}S_i^*$ with steps at most $\delta_i$, masses at most $\M(T_i)+\delta_i$, changes only in $\spt X$, and $\M(\phi_{t_0\#}S_i^*)\le\M(S_i^*)-\theta t_0$. We put it after the sequence from $T_i$ to $S^*_i$. All changes are supported in $K\cup\spt X\subset U$. Since $T_i\in\mathfrak A(U;\eps_i,\delta_i)$ we get $\M(T_i)-\eps_i\le\M(T_i)-\theta t_0$, which is false for large $i$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{amint}]
+Let $x\in\spt\|V\|$ and let $\rho>0$ be small. Then $V$ is almost minimizing in $U=A(x;\rho/2,3\rho)$. Let $V^*_\rho$ be the varifold of Proposition~\ref{replace} for the compact annulus $K=\{\rho\le\operatorname{dist}(x,\cdot)\le2\rho\}$. By (a)
+\begin{equation}\label{samemass}
+\|V_\rho^*\|(B(x,\sigma))=\|V\|(B(x,\sigma))\quad\text{for }\sigma>2\rho .
+\end{equation}
+
+\emph{Step 1: $V$ is rectifiable.} We first show $\|V_\rho^*\|(K^\circ)>0$. Let $f=\frac12\operatorname{dist}(x,\cdot)^2$. For small $\rho$ we have $\operatorname{div}_S\nabla f\ge m/2$ on $B(x,2\rho)$ for every $m$-plane $S$. Let $\chi$ be a cutoff function with $\chi=1$ on $B(x,\frac54\rho)$ and $\spt\chi\subset B(x,\frac74\rho)$. If $\|V_\rho^*\|(K^\circ)=0$, then
+\[
+0=\delta V^*_\rho(\chi\nabla f)=\int_{\overline{B(x,\rho)}}\operatorname{div}_S\nabla f\,dV^*_\rho\ge\frac m2\,\|V^*_\rho\|(\overline{B(x,\rho)}),
+\]
+because $V_\rho^*$ has no mass in $K^\circ$, which contains the support of $\nabla\chi$. But $V_\rho^*=V$ over $B(x,\rho)$, and $x\in\spt\|V\|$. This is a contradiction.
+
+Since $V_\rho^*$ is integral over $K^\circ$, there is $y\in K^\circ$ where its density is at least one. By monotonicity $\|V_\rho^*\|(B(y,2\rho))\ge c\rho^m$ with $c=c(M,g)>0$. As $B(y,2\rho)\subset B(x,4\rho)$, \eqref{samemass} gives $\|V\|(B(x,4\rho))\ge c\rho^m$ for all small $\rho$. So $V$ has positive density at each point of its support, and $V$ is rectifiable by \cite{Allard}, \cite[Theorem 42.4]{Simon}.
+
+\emph{Step 2: the density is an integer almost everywhere.} For $\|V\|$-almost every $x$ the rescalings of $V$ at $x$ converge to $\theta\,\mathbf v(P,1)$, where $P$ is an $m$-plane in $T_xM$ and $\theta\in(0,\infty)$ is the density of $V$ at $x$. Fix such an $x$, use normal coordinates at $x$, and let $W_\rho$ be the image of $V_\rho^*$ under $z\mapsto z/\rho$. It is stationary for the rescaled metric $g_\rho$, and $g_\rho$ converges to the Euclidean metric in $C^\infty$ on compact sets as $\rho\to0$. By \eqref{samemass} the masses of $W_\rho$ are bounded on compact sets. Let $W$ be a limit of $W_\rho$ for a sequence $\rho\to0$. It is stationary in $\R^n$. By (a) $W=\theta\,\mathbf v(P,1)$ over $\{|z|<1\}$ and over $\{|z|>2\}$, and by \eqref{samemass} $\|W\|(\{|z|<\sigma\})=\theta\,\omega_m\sigma^m$ for almost every $\sigma>2$, where $\omega_m$ is the volume of the unit ball of $\R^m$. This also holds for $\sigma<1$. By monotonicity $\sigma^{-m}\|W\|(\{|z|<\sigma\})$ is constant on $(0,\infty)$, and the monotonicity identity shows $z\in S$ for $W$-almost every $(z,S)$ \cite[\S\,17]{Simon}. Let $h$ be a function that is smooth away from $0$ and homogeneous of degree zero, and let $\gamma\in C^\infty_c((0,\infty))$. The smooth field $\gamma(|z|)h(z)z$ has $S$-divergence $h\,(m\gamma+|z|\gamma')$ at $W$-almost every $(z,S)$, because $z\in S$ and $\nabla h\cdot z=0$. Since $W$ is stationary, $\int h\,(m\gamma+|z|\gamma')\,d\|W\|=0$ for all $\gamma$, and with $\gamma(\sigma)=\sigma^{-m}\eta(\sigma)$ this reads $\int h\,|z|^{1-m}\eta'(|z|)\,d\|W\|=0$ for all $\eta\in C^\infty_c((0,\infty))$. So $\sigma^{-m}\int_{\{|z|<\sigma\}}h\,d\|W\|$ does not depend on $\sigma$. Hence the measure $\|W\|$ is a cone. It equals $\theta\,\mathcal H^m\llcorner P$ near $0$, and therefore everywhere.
+
+Over $\{1<|z|<2\}$ the varifolds $W_\rho$ are integral, stationary for $g_\rho$, and of bounded mass. So $W$ is integral there by Allard's compactness theorem for converging metrics, see the proof of Lemma~\ref{class} (C), and its density, which is $\theta$ on $P$, is an integer. Therefore $V$ is rectifiable with integer density $\|V\|$-almost everywhere, that is, $V$ is integral.
+\end{proof}
+
+\begin{remark}
+Stationarity of $V$ cannot be dropped in Theorem~\ref{amint}. Let $T_i$ be a union of disjoint small $m$-spheres in $B(z,1/i)$ with $\M(T_i)=1$, and let $V$ be a limit of $|T_i|$. Then $\|V\|$ is a point mass at $z$, so $V$ is not integral. But $V$ is almost minimizing in annuli, because changes of $T_i$ in an open set whose closure does not meet $\spt T_i$ cannot reduce the mass. Almost minimizing in annuli does not imply stationary for integral varifolds either: for $m=1$ take a geodesic loop with a corner. In Definition~\ref{am} the distance $\mathbf F$ is taken on all of $M$. This is used in (a), where $V^*=V$ outside $K$.
+\end{remark}
+
+\subsection{Almost minimizing hypersurfaces}\label{sec:hyper}
+The next result is the regularity theorem of Pitts and of Schoen and Simon \cite[Theorem 4]{SS}, who work with integer coefficients. For coefficients in $\Z_2$ see \cite[Theorem 2.11]{MN}, \cite[Theorem 3.8]{MNI} and \cite[Section 3]{Li}. We give a proof based on Section~\ref{sec:amint}, the compactness theorem for stable hypersurfaces and the theorem of Wickramasekera \cite{Wic}.
+
+\begin{proposition}\label{codimone}
+Let $m=n-1\ge2$ and let $V$ be a stationary $m$-varifold in $(M,g)$ that is almost minimizing in annuli. Then $V$ is integral, and $\spt\|V\|$ is a smooth embedded hypersurface outside a closed set of dimension at most $n-8$, which is empty if $n\le7$.
+\end{proposition}
+\begin{proof}
+By Theorem~\ref{amint} $V$ is integral. As in Section~\ref{inputs}, we call the regularity in the statement optimal.
+
+\emph{Step 1: replacements are stable and have optimal regularity.} In the situation of Proposition~\ref{replace} with $m=n-1$ we show that $V^*$ is stable and has optimal regularity over $K^\circ$. We use the notation of the proof of that proposition.
+
+First, $S_i$ is locally minimizing in $K^\circ$. Let $y\in K^\circ$ and let $B=B(y,\rho)$ and $L_l$ be as in Step 2 there. Let $S'\in\Cyc$, let $\spt(S'-S_i)$ be a subset of $B$, and suppose $\|S'\|(B)<\|S_i\|(B)$. Put
+\[
+S''_l=S'_l+S'-S_i=S'\llcorner B+S_{i,l}\llcorner(M\setminus B)+L_l .
+\]
+Since $\|S_{i,l}\|(B)\to\|V_i\|(B)=\|S_i\|(B)$, we have
+\[
+\M(S''_l)\le\|S'\|(B)+\M(S_{i,l})-\|S_{i,l}\|(B)+\M(L_l)\ \longrightarrow\ a_i+\|S'\|(B)-\|S_i\|(B)<a_i ,
+\]
+and $\M(S''_l-S_{i,l})\le\|S'\|(B)+\|S_{i,l}\|(B)+\M(L_l)\le\delta_i$ for large $l$. So one step from $S_{i,l}$ to $S''_l$ satisfies \eqref{admis}, and $S_l''\in\mathcal C_i$ has mass less than $a_i$. This is a contradiction. If $\rho$ is small, then $S_i$ is in $B$ the boundary of a set of finite perimeter, and this set minimizes perimeter locally in $B$. Hence $S_i$ has optimal regularity in $K^\circ$ \cite[\S\,37]{Simon}.
+
+Second, $V_i$ is stable in $K^\circ$. Otherwise we argue as in Lemma~\ref{amstable} with the cycles $S_{i,l}$, $l\to\infty$. For a vector field with compact support in $K^\circ$ and flow $\phi_t$ there are $\theta,t_0>0$ such that for large $l$, and for $t=t_0$ or $t=-t_0$, we have $\M(\phi_{t\#}S_{i,l})\le\M(S_{i,l})-\theta t_0^2/2$ and, by Lemma~\ref{flowsteps}, $\phi_{t\#}S_{i,l}\in\mathcal C_i$. For large $l$ this mass is less than $a_i$, a contradiction.
+
+So over $K^\circ$ the $V_i=|S_i|$ are stationary, stable and have optimal regularity, with bounded mass. By the compactness theorem of Schoen and Simon \cite[Theorem 2]{SS}, see \cite[Proposition 2.1]{Li}, their limit $V^*$ is stable and has optimal regularity over $K^\circ$.
+
+\emph{Step 2: tangent cones.} Let $x\in\spt\|V\|$ and let $C$ be a tangent cone of $V$ at $x$, the limit of the rescalings with factors $1/\rho_j$, $\rho_j\to0$. Define $W_{\rho_j}$ as in Step 2 of the proof of Theorem~\ref{amint} and let $W$ be a limit of a subsequence. As there, $W$ is stationary, $W=C$ over $\{|z|<1\}$ and over $\{|z|>2\}$, $\sigma^{-m}\|W\|(\{|z|<\sigma\})$ is constant, and $\|W\|$ is a cone. So $\|W\|=\|C\|$. By Step 1 and
+\cite[Theorem 2]{SS}, which holds for converging metrics \cite[Remark 2.2]{Li}, $W$ has optimal regularity over $\{1<|z|<2\}$. Suppose that $\spt\|C\|$ is the union of at least three distinct half-hyperplanes with common boundary $L$, a linear subspace of dimension $n-2\ge1$. Then $L$ meets $\{1<|z|<2\}$, and all its points there are singular points of $\spt\|W\|=\spt\|C\|$. This contradicts the bound $n-8$. So $V$ has no tangent cone of
+this form. For stable integral varifolds of codimension one this is equivalent to optimal regularity, by a theorem of Wickramasekera \cite[Section 1, Theorem, (e) and (b)]{Wic}.
+
+\emph{Step 3: conclusion.} Let $z\in M$ and let $r(z)$ be smaller than the number with this name in Definition~\ref{am}. By Lemma~\ref{amstable} $V$ is stable in $A(z;s,r(z))$ for $0<s<r(z)$. By Step 2 it has optimal regularity there. At the center $z$ we conclude as in the proof of Lemma~\ref{class} (C). Finitely many balls $B(z,r(z))$ cover $M$.
+\end{proof}
+
+
+\section{Equidistribution}
+We prove Theorem~\ref{main}. Fix $m$. Let $(k_i)_{i\ge1}\subset E$ be dense in the continuous symmetric $2$-tensors for the $C^0$ norm. For
+$g\in\Met$ and a probability measure $\lambda$ on $G$ put
+\[
+ \tau_i(g,\lambda)=\int_G\tr_Sk_i\,d\lambda-\frac mn\frac1{\vol_g(M)}\int_M\tr_gk_i\,d\vol_g,\qquad
+ d(g,\lambda)=\sum_{i\ge1}2^{-i}\min\{1,|\tau_i(g,\lambda)|\}.
+\]
+Both are continuous in $(g,\lambda)$, because $\tr_{S,g'}k_i\to\tr_{S,g}k_i$ uniformly on $G$ as $g'\to g$. By density of $(k_i)$, $d(g,\lambda)=0$ if and only if $\int\tr_Sk\,d\lambda=\frac mn\vol_g(M)^{-1}\int\tr_gk\,d\vol_g$
+for all continuous $k$. Let $\Lambda_p(g)=\{V/\omega_p(g):V\in\Sc_p(g)\}$, a compact set of probability measures on $G$.
+
+\begin{lemma}\label{borel}
+Let $\mathcal G$ be the set of $g\in\Met$ such that for every $j$ and every $\eta>0$ there is a finite convex combination $\lambda$ of elements of
+$\bigcup_{p\ge j}\Lambda_p(g)$ with $d(g,\lambda)<\eta$. Then $\mathcal G$ is a Borel set, and \eqref{equi} holds for every $g\in\mathcal G$ with suitable $V_i$ and $p_i\to\infty$.
+\end{lemma}
+\begin{proof}
+For $j\le l$ let $K_{j,l}(g)=\cconv(\Lambda_j(g)\cup\dots\cup\Lambda_l(g))$ and $F_{j,l}(g)=\min\{d(g,\lambda):\lambda\in K_{j,l}(g)\}$. Let $g_\nu\to g$ and let
+$\lambda_\nu\in K_{j,l}(g_\nu)$ be minimizers. Then $\lambda_\nu$ is the barycenter of a probability measure $\pi_\nu$ on $\Lambda_j(g_\nu)\cup\dots\cup\Lambda_l(g_\nu)$. After passing to a
+subsequence $\pi_\nu\to\pi$, and $\pi$ is carried by $\Lambda_j(g)\cup\dots\cup\Lambda_l(g)$ by \eqref{usc}. So $\lambda_\nu$ converges to the barycenter of $\pi$, an element of $K_{j,l}(g)$. This proves that
+$F_{j,l}$ is lower semicontinuous. Since $\mathcal G=\bigcap_j\{\inf_{l\ge j}F_{j,l}=0\}$, it is a Borel set.
+
+Let $g\in\mathcal G$. For each $j$ choose $\lambda=\sum_a\theta_aV_a/\|V_a\|(M)$ with $d(g,\lambda)<1/j$, a finite sum with $\theta_a>0$, $V_a\in\Sc_{p(a)}(g)$ and $p(a)\ge j$. There are positive integers $n_a$ such that
+the numbers $n_a\|V_a\|(M)/\sum_bn_b\|V_b\|(M)$ are as close to $\theta_a$ as we like. So there is a finite list $L_j$ of varifolds from $\bigcup_{p\ge j}\Sc_p(g)$, with total mass $A_j$ and sum $A_j\nu_j$, such that
+$d(g,\nu_j)<2/j$. Let the sequence $(V_i)$ consist of $N_1$ copies of $L_1$, then $N_2$ copies of $L_2$, and so on, with $N_j$ so large that
+$N_jA_j\ge j\,(A_{j+1}+\sum_{l<j}N_lA_l)$. Consider a partial sum that ends in the block of $L_{j+1}$. Up to a part of relative mass at most $2/j$ it is a sum of copies of $L_j$ and $L_{j+1}$. So its normalization is
+$\theta\nu_j+(1-\theta)\nu_{j+1}+O(1/j)$ in total variation for some $\theta\in[0,1]$. Since $\tau_i(g,\cdot)$ is affine and bounded and $\tau_i(g,\nu_j)\to0$ for each $i$, this proves \eqref{equi} for each $k_i$, and by density for all $k$. The integers $p_i$ tend to
+infinity because the block of $L_j$ only uses $p\ge j$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+By Lemma~\ref{borel} it suffices to show that $\Met\setminus\mathcal G$ is shy.
+
+\emph{The probe.} Let $\eps_i>0$ satisfy $\|\eps_ik_i\|_{C^i}\le2^{-i}$. Then $s\mapsto\sum_is_i\eps_ik_i$ is a continuous map from the compact space $[0,1]^{\N}$ to $E$. Let $\mu$ be the image of the
+product Lebesgue measure. Fix $g_0\in E$ and write $g_s=g_0+\sum_is_i\eps_ik_i$. We show $g_s\in\mathcal G$ for almost every $s$ with
+$g_s\in\Met$. The set of these $s$ is open in $[0,1]^{\N}$, hence a countable union of boxes
+$B=\prod_{i\le N}I_i\times[0,1]^{\{N+1,N+2,\dots\}}$ with compact intervals $I_i$ of positive length. Fix one of them.
+
+\emph{Weak convergence.} Put $h_p(s)=p^{-\alpha}\omega_p(g_s)$ and $f(s)=a_{n,m}\vol_{g_s}(M)^{m/n}$ for $s\in B$. The metrics $g_s$, $s\in B$, form
+a compact subset of $\Met$, so by (L) and (W) the functions $h_p$ are bounded, Lipschitz in $s_i$ with constant $C2^{-i}$, uniformly in $p$, and converge to $f$ pointwise.
+By Rademacher's theorem and Fubini's theorem the following holds for almost every $s\in B$: every $s_i$ is an interior point of its interval, and for all $p$ and $N'$ the function $h_p$ is differentiable at $s$ in the first $N'$ variables. For a smooth function $\psi$ of
+finitely many variables that vanishes near the two faces of $B$ in direction $i$ we have $\int_B\psi\,\partial_ih_p=-\int_Bh_p\,\partial_i\psi\to-\int_Bf\,\partial_i\psi=\int_B\psi\,\partial_if$. Such $\psi$ are dense in $L^2(B)$, so
+$\partial_ih_p\to\partial_if$ weakly in $L^2(B)$. Since $\sum_i\|\partial_ih_p\|^2_{L^2(B)}\le C^2\sum_i4^{-i}$ for all $p$, the sequence $u_p=(\partial_ih_p)_{i\ge1}$ converges weakly to $u=(\partial_if)_{i\ge1}$ in the
+Hilbert space $\bigoplus_iL^2(B)$. By Mazur's lemma there are finite convex combinations
+$\sum_{p\ge j}\theta_{j,p}u_p$ that converge to $u$ in norm as $j\to\infty$. After passing to a subsequence of $j$ they converge in every component for almost every $s$.
+
+\emph{Conclusion.} Fix $s\in B$ outside the null sets above. By Lemma~\ref{grad} for the first $N'$ variables, and by compactness of
+$\cconv\Sc_p(g_s)$ as $N'\to\infty$, there is $W_p\in\cconv\Sc_p(g_s)$ with $\partial_i\omega_p(g_s)=\frac{\eps_i}2\int\tr_Sk_i\,dW_p$ for all $i$. Put
+$\lambda_p=W_p/\omega_p(g_s)\in\cconv\Lambda_p(g_s)$ and $\lambda^{(j)}=\sum_p\theta_{j,p}\lambda_p$. Since $h_p(s)\to f(s)$ and only $p\ge j$ occur in $\lambda^{(j)}$,
+\[
+\partial_if(s)=\lim_{j\to\infty}\sum_p\theta_{j,p}\,h_p(s)\,\frac{\eps_i}2\int\tr_Sk_i\,d\lambda_p
+ =f(s)\,\frac{\eps_i}2\lim_{j\to\infty}\int\tr_Sk_i\,d\lambda^{(j)} .
+\]
+On the other hand \eqref{volvar} gives $\partial_if(s)=f(s)\,\frac mn\,\vol_{g_s}(M)^{-1}\frac{\eps_i}2\int_M\tr_{g_s}k_i\,d\vol_{g_s}$. So $\tau_i(g_s,\lambda^{(j)})\to0$ for every $i$, and $d(g_s,\lambda^{(j)})\to0$. Now $\lambda^{(j)}$ is a weak-$*$ limit of finite convex combinations of
+elements of $\bigcup_{p\ge j}\Lambda_p(g_s)$, and $d(g_s,\cdot)$ is continuous. Hence $g_s\in\mathcal G$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{conf}]
+The proof is the same, with these changes. Let $(\varphi_i)\subset C^\infty(M)$ be dense in $C^0(M)$ and use $\tau_i(g,\lambda)=\int\varphi_i\,d\|\lambda\|-\vol_g(M)^{-1}\int\varphi_i\,d\vol_g$, where $\|\lambda\|$ is the image of $\lambda$ in $M$. The probe is
+$u+\sum_is_i\eps_i\varphi_i$, so that $g_s=e^{2u+2\sum_is_i\eps_i\varphi_i}g_0$ and $\partial_ig_s=2\eps_i\varphi_ig_s$. Then $D_{\partial_ig_s}(V)=m\,\eps_i\int\varphi_i\,d\|V\|$ and
+$\partial_if=f\,m\,\eps_i\vol_{g_s}(M)^{-1}\int\varphi_i\,d\vol_{g_s}$.
+\end{proof}
+
+\section{Remarks}
+\begin{remark}[Planes]
+Equation \eqref{equi} controls the average of the orthogonal projections onto the tangent planes. It does not give equidistribution in the bundle $G$, a question raised in \cite{MNS}. Our method only sees functions of the form
+$\tr_Sk$, because these are the derivatives of mass under a change of the metric. In codimension one De Rosa and Halavati \cite{DRH} obtain equidistribution in $G$ for a fixed metric and $3\le n\le6$, with hypersurfaces that are stationary for anisotropic functionals converging to area.
+\end{remark}
+\begin{remark}[Averages]
+A sequence of minimal hypersurfaces with areas tending to infinity need not equidistribute. For generic metrics and $3\le n\le7$ Song and Zhou \cite{SZ} show that every connected, closed, embedded, stable, two-sided minimal hypersurface is the limit of such a sequence, after normalization. For almost every metric we do not know whether every choice of varifolds realizing $\omega_p(g)$ becomes equidistributed as $p\to\infty$. For special metrics this is false. On the round $S^2$ of curvature one all widths for $m=1$ are integer multiples of $2\pi$ \cite{CM}, and each is realized by a multiple of one fixed great circle.
+\end{remark}
+\begin{remark}[Every metric]
+For $2\le m\le n-2$ it is open whether every metric has infinitely many minimal submanifolds of dimension $m$. It is also open whether the conclusions of Theorem~\ref{main} hold for a residual set of metrics if $2\le m\le n-2$, or if $m=n-1$ and $n\ge8$.
+\end{remark}
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result in this paper and assumes full responsibility for its correctness.
+
+\begin{thebibliography}{99}\small
+\bibitem{Allard} W. K. Allard, On the first variation of a varifold, Ann. of Math. 95 (1972), 417--491.
+\bibitem{Almgren} F. J. Almgren, The theory of varifolds, mimeographed notes, Princeton, 1965.
+\bibitem{CM} O. Chodosh, C. Mantoulidis, The $p$-widths of a surface, Publ. Math. Inst. Hautes \'Etudes Sci. 137 (2023), 245--342.
+\bibitem{Chr} J. P. R. Christensen, On sets of Haar measure zero in abelian Polish groups, Israel J. Math. 13 (1972), 255--260.
+\bibitem{DRH} A. De Rosa, A. Halavati, The anisotropic Weyl law and Grassmannian equidistribution, arXiv:2610.18599.
+\bibitem{Federer} H. Federer, Geometric measure theory, Springer, 1969.
+\bibitem{Gromov} M. Gromov, Dimension, nonlinear spectra and width, Lecture Notes in Math. 1317, Springer, 1988, 132--184.
+\bibitem{Guth} L. Guth, Minimax problems related to cup powers and Steenrod squares, Geom. Funct. Anal. 18 (2009), 1917--1987.
+\bibitem{GL} L. Guth, Y. Liokumovich, Parametric inequalities and Weyl law for the volume spectrum, Geom. Topol. 29 (2025), 863--902.
+\bibitem{HSY} B. R. Hunt, T. Sauer, J. A. Yorke, Prevalence: a translation-invariant ``almost every'' on infinite-dimensional spaces, Bull. Amer. Math. Soc. 27 (1992), 217--238.
+\bibitem{IMN} K. Irie, F. C. Marques, A. Neves, Density of minimal hypersurfaces for generic metrics, Ann. of Math. 187 (2018), 963--972.
+\bibitem{LS} X. Li, B. Staffa, On the equidistribution of closed geodesics and geodesic nets, Trans. Amer. Math. Soc. 376 (2023), 8825--8855.
+\bibitem{Li} Y. Li, Existence of infinitely many minimal hypersurfaces in higher-dimensional closed manifolds with generic metrics, J. Differential Geom. 124 (2023), 381--395.
+\bibitem{LW} Y. Li, Z. Wang, Minimal hypersurfaces for generic metrics in dimension 8, Invent. Math. 240 (2025), 1193--1303.
+\bibitem{LMN} Y. Liokumovich, F. C. Marques, A. Neves, Weyl law for the volume spectrum, Ann. of Math. 187 (2018), 933--961.
+\bibitem{LiSt} Y. Liokumovich, B. Staffa, Generic density of geodesic nets, Selecta Math. (N.S.) 30 (2024), art. 14.
+\bibitem{MN} F. C. Marques, A. Neves, Existence of infinitely many minimal hypersurfaces in positive Ricci curvature, Invent. Math. 209 (2017), 577--616.
+\bibitem{MNW} F. C. Marques, A. Neves, Min-max theory and the Willmore conjecture, Ann. of Math. 179 (2014), 683--782.
+\bibitem{MNI} F. C. Marques, A. Neves, Morse index and multiplicity of min-max minimal hypersurfaces, Camb. J. Math. 4 (2016), 463--511.
+\bibitem{MNS} F. C. Marques, A. Neves, A. Song, Equidistribution of minimal hypersurfaces for generic metrics, Invent. Math. 216 (2019), 421--443.
+\bibitem{Pitts} J. T. Pitts, Existence and regularity of minimal surfaces on Riemannian manifolds, Princeton University Press, 1981.
+\bibitem{PR} A. Pigati, T. Rivi\`ere, A proof of the multiplicity one conjecture for min-max minimal surfaces in arbitrary codimension, Duke Math. J. 169 (2020), 2005--2044.
+\bibitem{Riviere} T. Rivi\`ere, A viscosity method in the min-max theory of minimal surfaces, Publ. Math. Inst. Hautes \'Etudes Sci. 126 (2017), 177--246.
+\bibitem{SU} J. Sacks, K. Uhlenbeck, The existence of minimal immersions of $2$-spheres, Ann. of Math. 113 (1981), 1--24.
+\bibitem{SS} R. Schoen, L. Simon, Regularity of stable minimal hypersurfaces, Comm. Pure Appl. Math. 34 (1981), 741--797.
+\bibitem{Simon} L. Simon, Lectures on geometric measure theory, Proc. Centre Math. Anal. Austral. Nat. Univ. 3, 1983.
+\bibitem{Song} A. Song, Existence of infinitely many minimal hypersurfaces in closed manifolds, Ann. of Math. 197 (2023), 859--895.
+\bibitem{SZ} A. Song, X. Zhou, Generic scarring for minimal hypersurfaces along stable hypersurfaces, Geom. Funct. Anal. 31 (2021), 948--980.
+\bibitem{Staffa} B. Staffa, Weyl law for $1$-cycles, arXiv:2410.23192.
+\bibitem{White} B. White, The space of minimal submanifolds for varying Riemannian metrics, Indiana Univ. Math. J. 40 (1991), 161--200.
+\bibitem{Wic} N. Wickramasekera, A general regularity theory for stable codimension 1 integral varifolds, Ann. of Math. 179 (2014), 843--1007.
+\bibitem{Wu} X. Wu, Weyl law for the $p$-width of $k$-cycles, arXiv:2612.08553.
+\bibitem{ZZ} T. Zhang, Z. Zhu, Free-boundary minimal varifolds II: Relative filling bounds, arXiv:2611.36864.
+\bibitem{Yau} S.-T. Yau, Problem section, Seminar on Differential Geometry, Ann. of Math. Stud. 102, 1982, 669--706.
+\end{thebibliography}
+\end{document}
