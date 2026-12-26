@@ -1,0 +1,300 @@
+version: v0.4
+project:
+  name: "Density and equidistribution of minimal submanifolds in every codimension for almost every metric (given width classes and cited geometric inputs)"
+  description: >-
+    Lean 4 deductions of the six main results of the paper for closed connected smooth manifolds
+    of dimension n at least two. The named hypotheses include a fixed width generator for each
+    dimension, cited theorems and preprints, and local stable compactness on open sets with
+    smoothly varying metrics. Theorem 1.2 appears in the compared existence conclusions.
+    With the Weyl law, 1.1 and 1.3 concern prevalence, 1.4 requires a nonzero volume derivative
+    on a path fixed outside an open set and 1.5 fixes a conformal class. The two versions of
+    1.6 concern positive indices, including the constant-path case, and require no Weyl law.
+    Nine additional comparisons justify constructions used in the statements.
+  authors: [Dave Goel]
+  license: Apache-2.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math.DG]
+  msc2020: [53A10, 49Q05, 49Q20, 58E12]
+sources:
+- title: "Density and equidistribution of minimal submanifolds in every codimension for almost every metric"
+  authors: ["Dave Goel"]
+  id: "10.5281/zenodo.25530726"
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25530726
+  relationship: formalizes
+  note: "2026. Version 1. Theorems 1.1, 1.2, 1.4, 1.5, 1.6 and Corollary 1.3 under the stated inputs. The regularity assertion is included in the existence conclusions."
+- title: "The homotopy groups of the integral cycle groups"
+  authors: ["Frederick J. Almgren Jr."]
+  id: "10.1016/0040-9383(62)90016-2"
+  type: paper
+  location: https://doi.org/10.1016/0040-9383(62)90016-2
+  relationship: other
+  note: "1962. Topology of cycle spaces underlying the choice in IsWidthGenerator. The choice and its properties enter as hypotheses."
+- title: "Dimension, non-linear spectra and width"
+  authors: ["Mikhail Gromov"]
+  id: "10.1007/BFb0081739"
+  type: book chapter
+  location: https://doi.org/10.1007/BFb0081739
+  relationship: other
+  note: "1988. Width construction behind IsWidthGenerator, together with the cup power estimates and the chosen class in Section 2."
+- title: "Minimax problems related to cup powers and Steenrod squares"
+  authors: ["Larry Guth"]
+  id: "10.1007/s00039-009-0710-2"
+  type: paper
+  location: https://doi.org/10.1007/s00039-009-0710-2
+  relationship: other
+  note: "2009. Theorem 1 of arXiv:math/0702066, p = 1, gives the positive lower bound on a Euclidean ball used with Wu (3.2) to interpret IsWidthGenerator."
+- title: "Weyl law for the p-width of k-cycles"
+  authors: ["Xiaotian Wu"]
+  id: "arXiv:2612.08553"
+  type: paper
+  location: https://arxiv.org/abs/2612.08553
+  relationship: other
+  note: "2026. Preprint. Section 2.2 fixes the class. Theorem 1.1 gives WeylLawGeneral in 1.1, 1.3, 1.4 and 1.5, and implies finiteness for high indices. Detection descends to lower powers. Equation (3.2) gives restriction for positivity. Lemmas 2.3 and 2.4 supply SweepoutDomainRestriction and AlmgrenExtension."
+- title: "Weyl law for the volume spectrum"
+  authors: ["Yevgeny Liokumovich","Fernando C. Marques","André Neves"]
+  id: "10.4007/annals.2018.187.3.7"
+  type: paper
+  location: https://doi.org/10.4007/annals.2018.187.3.7
+  relationship: other
+  note: "2018. Theorems 2.10 and 2.11 and Proposition 2.12 support CellInterpolation, AlmgrenExtension and FlatHomotopyThreshold. The hypersurface case of the Weyl law appears in Theorem 1.1."
+- title: "Min-Max theory and the Willmore conjecture"
+  authors: ["Fernando C. Marques","André Neves"]
+  id: "10.4007/annals.2014.179.2.6"
+  type: paper
+  location: https://doi.org/10.4007/annals.2014.179.2.6
+  relationship: other
+  note: "2014. Theorem 13.1(i) for mass control by a containing cell in CellInterpolation. Section 15 for PittsTightening."
+- title: "Free-Boundary Minimal Varifolds II: Relative Filling Bounds"
+  authors: ["Tengyao Zhang","Zhifei Zhu"]
+  id: "arXiv:2611.36864"
+  type: paper
+  location: https://arxiv.org/abs/2611.36864
+  relationship: other
+  note: "2026. Preprint. Appendix A for the interpolation input CellInterpolation on closed manifolds."
+- title: "Existence of infinitely many minimal hypersurfaces in positive Ricci curvature"
+  authors: ["Fernando C. Marques","André Neves"]
+  id: "10.1007/s00222-017-0716-6"
+  type: paper
+  location: https://doi.org/10.1007/s00222-017-0716-6
+  relationship: other
+  note: "2017. Proposition 3.5 and Appendix A for the flat homotopy threshold in the hypersurface case."
+- title: "Parametric inequalities and Weyl law for the volume spectrum"
+  authors: ["Larry Guth","Yevgeny Liokumovich"]
+  id: "10.2140/gt.2025.29.863"
+  type: paper
+  location: https://doi.org/10.2140/gt.2025.29.863
+  relationship: other
+  note: "2025. Theorem 2.3 for FlatHomotopyThreshold, used in the deformation and interpolation arguments."
+- title: "Existence and Regularity of Minimal Surfaces on Riemannian Manifolds"
+  authors: ["Jon T. Pitts"]
+  id: "10.1515/9781400856459"
+  type: book
+  location: https://doi.org/10.1515/9781400856459
+  relationship: other
+  note: "1981. Section 4.3 for PittsTightening and 2.1(20) for PittsVarifoldConvergence in the proof of the envelope theorem."
+- title: "Morse index and multiplicity of min-max minimal hypersurfaces"
+  authors: ["Fernando C. Marques","André Neves"]
+  id: "10.4310/CJM.2016.v4.n4.a2"
+  type: paper
+  location: https://doi.org/10.4310/CJM.2016.v4.n4.a2
+  relationship: other
+  note: "2016. Section 3.6 for the tightening construction in PittsTightening."
+- title: "On the first variation of a varifold"
+  authors: ["William K. Allard"]
+  id: "10.2307/1970868"
+  type: paper
+  location: https://doi.org/10.2307/1970868
+  relationship: other
+  note: "1972. Theorem 6.4 for AllardCompactnessFixed, and the rectifiability theorem for AllardRectifiability. The varying-metric compactness deduction is proved in Lean."
+- title: "Lectures on Geometric Measure Theory"
+  authors: ["Leon Simon"]
+  type: book
+  location: https://maths.anu.edu.au/research/cma-proceedings/lectures-geometric-measure-theory
+  relationship: other
+  note: "1983. Sections 17, 37 and 42 for StationaryBallEstimates, SimonPerimeterRegularity and the compactness and rectifiability inputs."
+- title: "Quantitative nonorientability of embedded cycles"
+  authors: [Robert Young]
+  id: "10.1215/00127094-2017-0035"
+  type: paper
+  location: https://doi.org/10.1215/00127094-2017-0035
+  relationship: other
+  note: "2018. Corollaries 1.4 and 1.5 in arXiv:1312.0966 provide the Euclidean lifting step in the external identification of current representatives."
+- title: "Geometric Measure Theory"
+  authors: ["Herbert Federer"]
+  id: "10.1007/978-3-642-62010-2"
+  type: book
+  location: https://doi.org/10.1007/978-3-642-62010-2
+  relationship: other
+  note: "1969. Sections 4.1 and 4.2, including 4.1.9, 4.2.1 and 4.2.26, and 4.3.2 for FedererHomotopyFormula, FedererCycleCompactness and FedererCoareaSlicing."
+- title: "Existence of infinitely many minimal hypersurfaces in higher-dimensional closed manifolds with generic metrics"
+  authors: ["Yangyang Li"]
+  id: "10.4310/jdg/1686931604"
+  type: paper
+  location: https://doi.org/10.4310/jdg/1686931604
+  relationship: other
+  note: "2023. Definition 2.3, Proposition 2.1 and Remark 2.2 in arXiv:1901.08440 for SchoenSimonCompactness in Lemma 2.1(C), with global regularity, integral multiplicities, varying metrics and stability on an open set."
+- title: "Regularity of stable minimal hypersurfaces"
+  authors: ["Richard Schoen","Leon Simon"]
+  id: "10.1002/cpa.3160340603"
+  type: paper
+  location: https://doi.org/10.1002/cpa.3160340603
+  relationship: other
+  note: "1981. Theorem 2 and its local estimates support the local varying-metric form of SchoenSimonCompactness assumed for replacements and rescalings."
+- title: "A general regularity theory for stable codimension 1 integral varifolds"
+  authors: ["Neshan Wickramasekera"]
+  id: "10.4007/annals.2014.179.3.2"
+  type: paper
+  location: https://doi.org/10.4007/annals.2014.179.3.2
+  relationship: other
+  note: "2014. Section 1 for StableHypersurfaceRegularity. Sections 17 and 18 of arXiv:0911.4883 for the local compactness argument underlying the varying-metric input, beyond the fixed-metric wording of Theorem 18.1."
+- title: "Weyl law for 1-cycles"
+  authors: ["Bruno Staffa"]
+  id: "arXiv:2410.23192"
+  type: paper
+  location: https://arxiv.org/abs/2410.23192
+  relationship: other
+  note: "2024. Preprint on the earlier curve case of the Weyl law. The general input is the one in Wu, Theorem 1.1."
+related_formalizations:
+- id: "https://github.com/david44hello/paper_almost_every_metric_distinct_minimal_submanifold_areas/tree/main/lean"
+  relationship: "Reuses the DistinctAreas modules needed for geometry, topology and averaging."
+  note: "The modules are included locally. The definitions file also names the ambient test forms, plane distance and chart condition used here."
+prover:
+  name: Lean
+  version: v4.35.0
+dependencies:
+- name: mathlib
+  version: v4.35.0
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: RegistrySolution
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+summary:
+  title: "Density and equidistribution of minimal submanifolds in every codimension for almost every metric (given width classes and cited geometric inputs)"
+  abstract: >-
+    Given the width generators, the Weyl law and the specified geometric hypotheses, almost
+    every metric in the sense of prevalence has equidistributed sequences of width realizers
+    in each dimension from 1 to n − 1. Their supports have dense union, and infinitely many
+    are distinct. For every continuous symmetric two-tensor the sum of plane-trace integrals
+    divided by cumulative mass converges to m/n times the volume average of the full trace,
+    where m is the varifold dimension and n the manifold dimension. For each
+    fixed smooth metric, almost every smooth conformal factor admits realizers with positive indices
+    tending to infinity and weak equidistribution of the
+    summed weights divided by summed masses. Along a smooth path fixed outside an open set, almost every
+    parameter with nonzero volume derivative admits arbitrarily high indices with a realizer
+    charging that set. Along a locally smooth metric path, at a point of differentiability
+    of a positive-index width, two realizers bound its derivative by their mass
+    derivatives. In codimension one with n at least three the witnesses have optimal regularity.
+status:
+  completeness: complete
+  scope: >-
+    Theorems 1.1, 1.2, 1.4, 1.5 and 1.6 and Corollary 1.3 of version 1, conditional on the
+    stated inputs. The chosen generators, sweepout, interpolation, extension,
+    homotopy, tightening, convergence, compactness, rectifiability, local ball, current
+    and regularity inputs are theorem parameters. Fixed-metric Allard compactness and local
+    stable compactness range over auxiliary manifolds too. The Weyl law is an additional parameter
+    for 1.1, 1.3, 1.4 and 1.5. Theorem 1.2 is incorporated in the existence results, with a
+    separate projection in the library. The nine supporting comparisons use no external
+    mathematical assumptions beyond their stated objects and conditions. The comparison
+    excludes the auxiliary argument on a sphere and the multiplicity-one comparison.
+    Constructing the degree-one collapse on cycles, identifying the width classes with its
+    pullbacks and comparing the cycle model with classical currents are external to Lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    models: []
+    tool_setup: "Written with the help of AI."
+fidelity:
+  divergences: >-
+    The identification of the cycle model with classical integral currents modulo two, including
+    lifting and flat distance, is explained outside Lean. Each width argument uses the same chosen
+    cocycle throughout. The construction on cycles and the identification with the class
+    from a degree-one ball collapse are external. Li covers the multiplicity issue for Lemma 2.1(C).
+    For replacements and rescalings the local smoothly varying metric form of stable compactness
+    for integral varifolds is an explicit input based on the arguments of Schoen–Simon and
+    Wickramasekera. The auxiliary comparison with multiplicity-one regular parts is omitted.
+    The perimeter regularity input includes the local description by a perimeter-minimizing boundary.
+    The interpolation argument uses a containing cell and derives the vertex estimate.
+    The alternative auxiliary-sphere argument is omitted. The envelope is stated as the two
+    inequalities of Theorem 1.6. The two Borel restriction identities apply to the defined
+    measures even for smooth symmetric tensors outside the metric cone, with zero density for negative Gram determinant.
+review:
+  status: machine-checked
+  reviewers: []
+alignment:
+  namespace: MinimalEquidistribution
+  statements:
+  - source: "Theorem 1.6"
+    lean: MinimalEquidistribution.theorem_1_6_local
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.6 on constant paths"
+    lean: MinimalEquidistribution.theorem_1_6_realization
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.4"
+    lean: MinimalEquidistribution.theorem_1_4_local
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.1"
+    lean: MinimalEquidistribution.theorem_1_1_equidistribution
+    module: RegistryChallenge
+    status: proved
+  - source: "Corollary 1.3"
+    lean: MinimalEquidistribution.corollary_1_3_density
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.5"
+    lean: MinimalEquidistribution.theorem_1_5_conformal
+    module: RegistryChallenge
+    status: proved
+  - source: "Existence of a smooth Euclidean embedding with the required ambient data."
+    lean: DistinctAreas.nonempty_ambient
+    module: RegistryChallenge
+    status: proved
+  - source: "A piece has Borel domain and image, compact domain closure, injectivity on the domain and a C¹ extension near the closure with injective differential on the closure. Intersecting the domain with the inverse image of a Borel set preserves these conditions."
+    lean: MinimalEquidistribution.IsC1Piece.inter_preimage
+    module: RegistryChallenge
+    status: proved
+  - source: "For a piece as in supporting result 2 and any smooth symmetric tensor, Borel restriction by base point commutes with the piece measure. Its density is zero at a negative Gram determinant."
+    lean: MinimalEquidistribution.pieceVarifold_restrict_pt
+    module: RegistryChallenge
+    status: proved
+  - source: "A representative is a sequence of pieces as in result 2 with disjoint images and finite summed mass for every metric. Its sum of piece measures commutes with Borel restriction, for all smooth symmetric tensors as in result 3."
+    lean: MinimalEquidistribution.RectRep.varifold_restrict
+    module: RegistryChallenge
+    status: proved
+  - source: "For two representatives as in result 4, interleaving the complementary restrictions gives disjoint images and finite total mass for every metric."
+    lean: MinimalEquidistribution.RectRep.symmDiff_properties
+    module: RegistryChallenge
+    status: proved
+  - source: "The zero rectifiable chain is a mod-two cycle."
+    lean: MinimalEquidistribution.isMod2Cycle_zero
+    module: RegistryChallenge
+    status: proved
+  - source: "Continuity of the front simplex inclusion."
+    lean: MinimalEquidistribution.continuous_simplexFront
+    module: RegistryChallenge
+    status: proved
+  - source: "Continuity of the back simplex inclusion."
+    lean: MinimalEquidistribution.continuous_simplexBack
+    module: RegistryChallenge
+    status: proved
+  - source: "If the two pairs of representatives as in result 4 give equal varifolds for every metric, their symmetric differences do too."
+    lean: MinimalEquidistribution.RectRep.symmDiff_equiv
+    module: RegistryChallenge
+    status: proved
