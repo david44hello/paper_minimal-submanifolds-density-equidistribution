@@ -227,7 +227,9 @@ fidelity:
     For replacements and rescalings the local smoothly varying metric form of stable compactness
     for integral varifolds is an explicit input based on the arguments of Schoen–Simon and
     Wickramasekera. The auxiliary comparison with multiplicity-one regular parts is omitted.
-    The perimeter regularity input includes the local description by a perimeter-minimizing boundary.
+    SimonPerimeterRegularity gives optimal regularity directly from local mass minimization.
+    The boundary identification in Proposition 4.8 and the geometric pushforward interpretation
+    of the supplied transport data in Lemma 4.4 are external.
     The interpolation argument uses a containing cell and derives the vertex estimate.
     The alternative auxiliary-sphere argument is omitted. The envelope is stated as the two
     inequalities of Theorem 1.6. The two Borel restriction identities apply to the defined
