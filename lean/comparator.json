@@ -1,0 +1,28 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "definition_names": [],
+  "theorem_names": [
+    "MinimalEquidistribution.theorem_1_6_local",
+    "MinimalEquidistribution.theorem_1_6_realization",
+    "MinimalEquidistribution.theorem_1_4_local",
+    "MinimalEquidistribution.theorem_1_1_equidistribution",
+    "MinimalEquidistribution.corollary_1_3_density",
+    "MinimalEquidistribution.theorem_1_5_conformal",
+    "DistinctAreas.nonempty_ambient",
+    "MinimalEquidistribution.IsC1Piece.inter_preimage",
+    "MinimalEquidistribution.pieceVarifold_restrict_pt",
+    "MinimalEquidistribution.RectRep.varifold_restrict",
+    "MinimalEquidistribution.RectRep.symmDiff_properties",
+    "MinimalEquidistribution.isMod2Cycle_zero",
+    "MinimalEquidistribution.continuous_simplexFront",
+    "MinimalEquidistribution.continuous_simplexBack",
+    "MinimalEquidistribution.RectRep.symmDiff_equiv"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}
