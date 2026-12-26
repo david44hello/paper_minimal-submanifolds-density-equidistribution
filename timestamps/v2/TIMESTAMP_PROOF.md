@@ -9,7 +9,7 @@ Only 32-byte SHA-256 hashes left the author's workstation to obtain these proofs
 - **Proof Package Generated:** `2026-12-26 10:10:36 UTC`
 - **Manifest (`SHA256SUMS.txt`) SHA-256:** `fe0ef3f5bb539b80539e883bd7be9341fb6804eb5ab75120ad563248ea560bf6`
 - **RFC 3161 Trusted Timestamp (Instant UTC):** **VERIFIED — 2026-12-26 10:10:29 UTC** (signed by DigiCert, serial `0x35734AD8B15CDAF9C440E18ACEB69F9B`; verified locally with OpenSSL against system CA root bundle)
-- **OpenTimestamps (Bitcoin Blockchain):** **Pending Bitcoin confirmation — submitted 2026-12-26 10:10 UTC** (3 public Bitcoin calendar(s) committed; Bitcoin block inclusion typically completes in 1–2 hours; not yet Bitcoin-confirmed)
+- **OpenTimestamps (Bitcoin Blockchain):** **Confirmed in Bitcoin block #981676 at 2026-12-26 10:21:14 UTC** (block hash `00000000000000000000234ccc1e68482831d62ca4cb70762c1a79d422263e0a`; cryptographically verified merkle root)
 
 ## Certified Files & Exact SHA-256 Fingerprints
 | File | Size (bytes) | SHA-256 |
@@ -21,8 +21,8 @@ Only 32-byte SHA-256 hashes left the author's workstation to obtain these proofs
 ## Cryptographic Proof Files in This Folder
 - **RFC 3161 (`.tsr`):** `SHA256SUMS.txt.tsr` certifies `SHA256SUMS.txt` (SHA-256 `fe0ef3f5bb539b80539e883bd7be9341fb6804eb5ab75120ad563248ea560bf6`) at **`2026-12-26 10:10:29 UTC`** via DigiCert (`http://timestamp.digicert.com`), status: **VERIFIED**.
 - **RFC 3161 (`.tsr`):** `minimal_submanifolds_density_equidistribution_v2.pdf.tsr` certifies `minimal_submanifolds_density_equidistribution_v2.pdf` (SHA-256 `38f2069403a251c13e4c0b7fe08d0d2975351831afe85dff394971eca093a04b`) at **`2026-12-26 10:10:29 UTC`** via DigiCert (`http://timestamp.digicert.com`), status: **VERIFIED**.
-- **OpenTimestamps (`.ots`):** `SHA256SUMS.txt.ots` certifies `SHA256SUMS.txt` (SHA-256 `fe0ef3f5bb539b80539e883bd7be9341fb6804eb5ab75120ad563248ea560bf6`) — **Pending Bitcoin confirmation — submitted 2026-12-26 10:10 UTC** (calendars: `https://alice.btc.calendar.opentimestamps.org`, `https://btc.calendar.catallaxy.com`, `https://finney.calendar.eternitywall.com`).
-- **OpenTimestamps (`.ots`):** `minimal_submanifolds_density_equidistribution_v2.pdf.ots` certifies `minimal_submanifolds_density_equidistribution_v2.pdf` (SHA-256 `38f2069403a251c13e4c0b7fe08d0d2975351831afe85dff394971eca093a04b`) — **Pending Bitcoin confirmation — submitted 2026-12-26 10:10 UTC** (calendars: `https://alice.btc.calendar.opentimestamps.org`, `https://btc.calendar.catallaxy.com`, `https://finney.calendar.eternitywall.com`).
+- **OpenTimestamps (`.ots`):** `SHA256SUMS.txt.ots` certifies `SHA256SUMS.txt` (SHA-256 `fe0ef3f5bb539b80539e883bd7be9341fb6804eb5ab75120ad563248ea560bf6`) — **Confirmed in Bitcoin block #981676 at `2026-12-26 10:21:14 UTC`** (block `00000000000000000000234ccc1e68482831d62ca4cb70762c1a79d422263e0a`).
+- **OpenTimestamps (`.ots`):** `minimal_submanifolds_density_equidistribution_v2.pdf.ots` certifies `minimal_submanifolds_density_equidistribution_v2.pdf` (SHA-256 `38f2069403a251c13e4c0b7fe08d0d2975351831afe85dff394971eca093a04b`) — **Confirmed in Bitcoin block #981676 at `2026-12-26 10:21:14 UTC`** (block `00000000000000000000234ccc1e68482831d62ca4cb70762c1a79d422263e0a`).
 
 ## Public Links & Third-Party Web Archives
 - **Zenodo:** https://doi.org/10.5281/zenodo.25652973
